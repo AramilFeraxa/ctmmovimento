@@ -41,7 +41,7 @@
     font-weight: var(--font-regular);
     letter-spacing: 0.02em;
     z-index: calc(var(--z-fixed) + 1);
-    font-style: italic;
+    font-style: normal;
 }
 
 .logoImage img {
@@ -134,7 +134,7 @@
     transform: translateX(-50%);
     min-width: 200px;
     background-color: var(--primary-black-soft);
-    border-radius: 0;
+    border-radius: var(--radius-md);
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
     list-style: none;
     padding: var(--space-2);
@@ -158,7 +158,7 @@
     font-size: var(--text-sm);
     font-weight: var(--font-regular);
     color: rgba(255, 255, 255, 0.7);
-    border-radius: 0;
+    border-radius: var(--radius-md);
     transition: all var(--transition-fast);
     position: relative;
     letter-spacing: 0.02em;
@@ -217,7 +217,7 @@
     width: 100%;
     height: 2px;
     background-color: var(--neutral-white);
-    border-radius: 0;
+    border-radius: var(--radius-md);
     transition: all var(--transition-base);
     transform-origin: center;
 }
@@ -267,7 +267,7 @@
 .mobileLogo {
     display: flex;
     align-items: center;
-    width: 40px;
+    width: auto;
 }
 
 .closeButton {
@@ -279,7 +279,7 @@
     background: rgba(255, 255, 255, 0.1);
     color: var(--neutral-white);
     border: none;
-    border-radius: 0;
+    border-radius: var(--radius-md);
     font-size: 18px;
     cursor: pointer;
     transition: all var(--transition-base);
@@ -358,7 +358,7 @@
     font-size: var(--text-base);
     font-weight: var(--font-regular);
     color: rgba(255, 255, 255, 0.6);
-    border-radius: 0;
+    border-radius: var(--radius-md);
     transition: all var(--transition-base);
     border-left: 1px solid transparent;
 }

@@ -62,7 +62,7 @@ export default function Navbar() {
                     <ul className={styles.navLinks}>
                         {navbarData?.map((item, index) => (
                             <li
-                                key={index}
+                                key={item.path}
                                 className={styles.navItem}
                                 onMouseEnter={() => item.submenu && setActiveDropdown(index)}
                                 onMouseLeave={() => item.submenu && setActiveDropdown(null)}
@@ -70,8 +70,12 @@ export default function Navbar() {
                                 {item.submenu ? (
                                     <>
                                         <button
+                                            type="button"
                                             className={`${styles.navLink} ${isActive(item.path) ? styles.active : ""
                                                 }`}
+                                            onClick={() => toggleDropdown(index)}
+                                            aria-expanded={activeDropdown === index}
+                                            aria-haspopup="true"
                                         >
                                             {item.name}
                                             <FaChevronDown
@@ -83,8 +87,8 @@ export default function Navbar() {
                                             className={`${styles.dropdown} ${activeDropdown === index ? styles.dropdownOpen : ""
                                                 }`}
                                         >
-                                            {item.submenu.map((subItem, subIndex) => (
-                                                <li key={subIndex}>
+                                            {item.submenu.map((subItem) => (
+                                                <li key={subItem.path}>
                                                     <Link
                                                         href={subItem.path}
                                                         className={`${styles.dropdownLink} ${isActive(subItem.path) ? styles.active : ""
@@ -112,7 +116,7 @@ export default function Navbar() {
                     <button
                         className={`${styles.menuButton} ${isOpen ? styles.menuOpen : ""}`}
                         onClick={() => setIsOpen(!isOpen)}
-                        aria-label="Toggle menu"
+                        aria-label={isOpen ? "Zamknij menu" : "Otwórz menu"}
                         aria-expanded={isOpen}
                     >
                         <span className={styles.menuLine}></span>
@@ -130,7 +134,7 @@ export default function Navbar() {
                     <button
                         className={styles.closeButton}
                         onClick={() => setIsOpen(false)}
-                        aria-label="Close menu"
+                        aria-label="Zamknij menu"
                     >
                         <FaTimes />
                     </button>
@@ -139,13 +143,15 @@ export default function Navbar() {
                 <div className={styles.mobileMenuContent}>
                     <ul className={styles.mobileNavLinks}>
                         {navbarData?.map((item, index) => (
-                            <li key={index} className={styles.mobileNavItem}>
+                            <li key={item.path} className={styles.mobileNavItem}>
                                 {item.submenu ? (
                                     <>
                                         <button
+                                            type="button"
                                             className={`${styles.mobileNavLink} ${isActive(item.path) ? styles.active : ""
                                                 }`}
                                             onClick={() => toggleDropdown(index)}
+                                            aria-expanded={activeDropdown === index}
                                         >
                                             {item.name}
                                             <FaChevronDown
@@ -157,8 +163,8 @@ export default function Navbar() {
                                             className={`${styles.mobileDropdown} ${activeDropdown === index ? styles.mobileDropdownOpen : ""
                                                 }`}
                                         >
-                                            {item.submenu.map((subItem, subIndex) => (
-                                                <li key={subIndex}>
+                                            {item.submenu.map((subItem) => (
+                                                <li key={subItem.path}>
                                                     <Link
                                                         href={subItem.path}
                                                         className={`${styles.mobileDropdownLink} ${isActive(subItem.path) ? styles.active : ""

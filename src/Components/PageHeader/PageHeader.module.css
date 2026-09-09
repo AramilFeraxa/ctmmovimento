@@ -1,7 +1,7 @@
 /* Hero Section */
 .hero {
     position: relative;
-    min-height: 350px;
+    min-height: 330px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -13,9 +13,9 @@
 .heroOverlay {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 30% 50%,
-            rgba(139, 21, 56, 0.3) 0%,
-            transparent 50%);
+    background:
+        radial-gradient(circle at 25% 50%, rgba(139, 21, 56, 0.38) 0%, transparent 48%),
+        linear-gradient(120deg, rgba(255, 255, 255, 0.025), transparent 45%);
 }
 
 .container {
@@ -49,18 +49,18 @@
     font-weight: var(--font-medium);
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    border-radius: 0;
+    border-radius: var(--radius-full);
     margin-bottom: var(--space-5);
 }
 
 .heroTitle {
     font-family: var(--font-display);
-    font-size: var(--text-3xl);
-    font-weight: var(--font-regular);
+    font-size: var(--text-4xl);
+    font-weight: var(--font-semibold);
     color: var(--neutral-white);
     line-height: 1.2;
     margin-bottom: var(--space-4);
-    font-style: italic;
+    font-style: normal;
 }
 
 @media (min-width: 768px) {
@@ -69,16 +69,25 @@
     }
 }
 
-.heroTitleAccent {
-    display: block;
-    color: var(--primary-crimson);
-    font-style: italic;
-}
-
 .heroSubtitle {
     font-size: var(--text-base);
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(255, 255, 255, 0.78);
     font-weight: var(--font-regular);
     max-width: 600px;
     margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+    .hero {
+        min-height: 290px;
+    }
+
+    .heroContent {
+        padding: var(--space-12) 0;
+    }
+
+    .badge {
+        letter-spacing: 0.1em;
+        padding-inline: var(--space-4);
+    }
 }

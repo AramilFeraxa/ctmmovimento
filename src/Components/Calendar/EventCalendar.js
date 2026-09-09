@@ -4,16 +4,30 @@ import 'react-calendar/dist/Calendar.css'
 import styles from './EventCalendar.module.css'
 import ShowCard from '../Shows/ShowCard'
 import { FaCalendarDay, FaTheaterMasks } from 'react-icons/fa'
+import { parseEventDate } from '@/utils/formatDate'
 
 export default function EventCalendar({ events, filter = 'all' }) {
-    const [selectedDate, setSelectedDate] = useState(new Date())
     const today = new Date()
     today.setHours(0, 0, 0, 0)
 
-    const markedDates = events.map(e => new Date(e.date).toDateString())
+    const [selectedDate, setSelectedDate] = useState(() => {
+        const availableDates = events
+            .map(event => parseEventDate(event.date))
+        const upcomingDates = availableDates
+            .filter(date => date >= today)
+            .sort((a, b) => a - b)
+        const pastDates = availableDates
+            .filter(date => date < today)
+            .sort((a, b) => b - a)
+        return filter === 'past'
+            ? pastDates[0] || today
+            : upcomingDates[0] || pastDates[0] || today
+    })
+
+    const markedDates = events.map(e => parseEventDate(e.date).toDateString())
 
     const filteredEvents = events.filter(
-        e => new Date(e.date).toDateString() === selectedDate.toDateString()
+        e => parseEventDate(e.date).toDateString() === selectedDate.toDateString()
     )
 
     const formatSelectedDate = () => {
@@ -27,7 +41,7 @@ export default function EventCalendar({ events, filter = 'all' }) {
     const tileContent = ({ date, view }) => {
         if (view === 'month') {
             const dayEvents = events.filter(
-                e => new Date(e.date).toDateString() === date.toDateString()
+                e => parseEventDate(e.date).toDateString() === date.toDateString()
             )
             if (dayEvents.length > 0) {
                 return (
@@ -79,6 +93,11 @@ export default function EventCalendar({ events, filter = 'all' }) {
                     onChange={setSelectedDate}
                     value={selectedDate}
                     locale="pl-PL"
+                    nextLabel="›"
+                    next2Label="»"
+                    prevLabel="‹"
+                    prev2Label="«"
+                    navigationLabel={({ label }) => label}
                     tileContent={tileContent}
                     tileClassName={({ date, view }) =>
                         view === 'month' && markedDates.includes(date.toDateString())

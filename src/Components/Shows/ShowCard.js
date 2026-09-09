@@ -1,18 +1,20 @@
 import Link from "next/link";
 import Image from "next/image";
 import styles from "./ShowCard.module.css";
-import { FaClock, FaMapMarkerAlt, FaArrowRight } from "react-icons/fa";
+import { FaCalendarAlt, FaClock, FaMapMarkerAlt, FaArrowRight } from "react-icons/fa";
+import { parseEventDate } from "@/utils/formatDate";
 
-export default function ShowCard({ show, index }) {
+export default function ShowCard({ show, index = 0 }) {
+    const isExternalLink = show.link?.startsWith("http");
     const formatDate = (dateString) => {
-        const date = new Date(dateString);
-        const day = date.getDate().toString().padStart(2, "0");
-        const month = (date.getMonth() + 1).toString().padStart(2, "0");
-        const year = date.getFullYear();
-        return { day, month: `${month}.${year}` };
+        return new Intl.DateTimeFormat("pl-PL", {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+        }).format(parseEventDate(dateString));
     };
 
-    const { day, month } = formatDate(show.date);
+    const formattedDate = formatDate(show.date);
 
     const getCategoryColor = (category) => {
         const colors = {
@@ -43,8 +45,8 @@ export default function ShowCard({ show, index }) {
                 <div className={styles.imageOverlay}></div>
 
                 <div className={styles.dateBadge}>
-                    <span className={styles.day}>{day}</span>
-                    <span className={styles.month}>{month}</span>
+                    <FaCalendarAlt aria-hidden="true" />
+                    <time dateTime={show.date}>{formattedDate}</time>
                 </div>
 
                 {show.category && (
@@ -71,7 +73,7 @@ export default function ShowCard({ show, index }) {
                     {show.time && (
                         <div className={styles.metaItem}>
                             <FaClock />
-                            <span>{show.time}</span>
+                            <time dateTime={`${show.date}T${show.time}`}>{show.time}</time>
                         </div>
                     )}
 
@@ -83,10 +85,19 @@ export default function ShowCard({ show, index }) {
                     )}
                 </div>
 
-                <Link href={show.link || "/kalendarz"} className={styles.button}>
-                    Zobacz szczegóły
-                    <FaArrowRight />
-                </Link>
+                {show.link ? (
+                    <Link
+                        href={show.link}
+                        className={styles.button}
+                        target={isExternalLink ? "_blank" : undefined}
+                        rel={isExternalLink ? "noopener noreferrer" : undefined}
+                    >
+                        {isExternalLink ? "Kup bilety" : "Zobacz szczegóły"}
+                        <FaArrowRight />
+                    </Link>
+                ) : (
+                    <span className={styles.unavailable}>Szczegóły wkrótce</span>
+                )}
             </div>
         </article>
     );

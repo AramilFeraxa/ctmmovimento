@@ -172,7 +172,7 @@
     margin-bottom: var(--space-6);
     line-height: 1.1;
     letter-spacing: 0.01em;
-    font-style: italic;
+    font-style: normal;
     animation: fadeIn var(--transition-slow) ease-out 0.4s backwards;
 }
 
@@ -212,7 +212,7 @@
     padding: var(--space-4) var(--space-8);
     font-size: var(--text-sm);
     font-weight: var(--font-medium);
-    border-radius: 0;
+    border-radius: var(--radius-md);
     transition: all var(--transition-base);
     cursor: pointer;
     border: 1px solid transparent;
@@ -275,7 +275,7 @@
     background: transparent;
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 0;
+    border-radius: var(--radius-md);
     color: var(--neutral-white);
     cursor: pointer;
     transition: all var(--transition-base);
@@ -303,7 +303,7 @@
     height: 8px;
     background: rgba(255, 255, 255, 0.3);
     border: none;
-    border-radius: 0;
+    border-radius: var(--radius-md);
     cursor: pointer;
     transition: all var(--transition-base);
     padding: 0;

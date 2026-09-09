@@ -47,6 +47,8 @@ export default function Hero() {
     }, []);
 
     useEffect(() => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
         const interval = setInterval(() => {
             setCurrentSlide((prev) => (prev + 1) % slides.length);
         }, 7000);
@@ -126,9 +128,10 @@ export default function Hero() {
 
                 <div className={styles.controls}>
                     <button
+                        type="button"
                         onClick={prevSlide}
                         className={styles.controlButton}
-                        aria-label="Previous slide"
+                        aria-label="Poprzedni slajd"
                     >
                         <FaChevronLeft />
                     </button>
@@ -136,19 +139,21 @@ export default function Hero() {
                     <div className={styles.dots}>
                         {slides.map((_, index) => (
                             <button
+                                type="button"
                                 key={index}
                                 onClick={() => goToSlide(index)}
                                 className={`${styles.dot} ${currentSlide === index ? styles.dotActive : ""
                                     }`}
-                                aria-label={`Go to slide ${index + 1}`}
+                                aria-label={`Przejdź do slajdu ${index + 1}`}
                             />
                         ))}
                     </div>
 
                     <button
+                        type="button"
                         onClick={nextSlide}
                         className={styles.controlButton}
-                        aria-label="Next slide"
+                        aria-label="Następny slajd"
                     >
                         <FaChevronRight />
                     </button>

@@ -9,15 +9,10 @@ export default function PageHeader({ title, subtitle, backgroundImage }) {
                 <div className={styles.heroContent}>
                     <span className={styles.badge}>
                         <FaStar />
-                        {title}
+                        Czechowicki Teatr Muzyczny Movimento
                     </span>
-                    <h1 className={styles.heroTitle}>
-                        Czechowicki Teatr Muzyczny
-                        <span className={styles.heroTitleAccent}> Movimento</span>
-                    </h1>
-                    <p className={styles.heroSubtitle}>
-                        {subtitle}
-                    </p>
+                    <h1 className={styles.heroTitle}>{title}</h1>
+                    {subtitle && <p className={styles.heroSubtitle}>{subtitle}</p>}
                 </div>
             </div>
         </section>

@@ -1,4 +1,3 @@
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./AboutPage.module.css";
@@ -15,7 +14,6 @@ import {
     FaHeart,
     FaArrowRight,
     FaCheckCircle,
-    FaStar,
 } from "react-icons/fa";
 
 export default function AboutPage() {
@@ -71,10 +69,10 @@ export default function AboutPage() {
         <div className={styles.aboutPage}>
             <div className={styles.container}>
                 <section className={styles.statsSection}>
-                    <div className={styles.statsGrid}>
-                        {stats.map((stat, index) => (
-                            <div key={index} className={styles.statCard}>
-                                <div className={styles.statIcon}>{stat.icon}</div>
+                    <div className={styles.statsGrid} aria-label="CTM Movimento w liczbach">
+                        {stats.map((stat) => (
+                            <div key={stat.label} className={styles.statCard}>
+                                <div className={styles.statIcon} aria-hidden="true">{stat.icon}</div>
                                 <div className={styles.statNumber}>{stat.number}</div>
                                 <div className={styles.statLabel}>{stat.label}</div>
                             </div>
@@ -98,7 +96,7 @@ export default function AboutPage() {
                             <h2 className={styles.sectionTitle}>
                                 CTM <span className={styles.accent}>Movimento</span>
                             </h2>
-                            <p className={styles.paragraph}>
+                            <p className={`${styles.paragraph} ${styles.paragraphLead}`}>
                                 Czechowicki Teatr Muzyczny „Movimento" to wielopokoleniowa grupa
                                 artystyczna, działająca od 2005 roku przy Miejskim Domu Kultury w
                                 Czechowicach-Dziedzicach. Założony przez Barbarę Bielaczyc, teatr
@@ -123,19 +121,21 @@ export default function AboutPage() {
                 </section>
 
                 <section className={styles.featuresSection}>
-                    <h3 className={styles.featuresTitle}>Co nas wyróżnia?</h3>
-                    <div className={styles.featuresGrid}>
-                        {features.map((feature, index) => (
-                            <div key={index} className={styles.featureItem}>
-                                <FaCheckCircle className={styles.featureIcon} />
+                    <h2 className={styles.featuresTitle}>Co nas wyróżnia?</h2>
+                    <ul className={styles.featuresGrid}>
+                        {features.map((feature) => (
+                            <li key={feature} className={styles.featureItem}>
+                                <FaCheckCircle className={styles.featureIcon} aria-hidden="true" />
                                 <span>{feature}</span>
-                            </div>
+                            </li>
                         ))}
-                    </div>
+                    </ul>
                     <div className={styles.videoWrapper}>
                         <iframe
                             src="https://www.youtube.com/embed/x62YoDsVW3M"
                             title="CTM Movimento"
+                            loading="lazy"
+                            referrerPolicy="strict-origin-when-cross-origin"
                             frameBorder="0"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                             allowFullScreen
@@ -145,17 +145,17 @@ export default function AboutPage() {
                 </section>
 
                 <section className={styles.productionsSection}>
-                    <h3 className={styles.productionsTitle}>
+                    <h2 className={styles.productionsTitle}>
                         Nasze realizacje
-                    </h3>
-                    <div className={styles.productionsGrid}>
-                        {productions.map((production, index) => (
-                            <div key={index} className={styles.productionCard}>
-                                <FaMusic className={styles.productionIcon} />
+                    </h2>
+                    <ul className={styles.productionsGrid}>
+                        {productions.map((production) => (
+                            <li key={production} className={styles.productionCard}>
+                                <FaMusic className={styles.productionIcon} aria-hidden="true" />
                                 <span>{production}</span>
-                            </div>
+                            </li>
                         ))}
-                    </div>
+                    </ul>
                 </section>
 
                 <section className={styles.section}>

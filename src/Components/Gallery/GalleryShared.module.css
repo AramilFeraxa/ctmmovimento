@@ -62,6 +62,6 @@
     font-size: 0.85rem;
     color: var(--accent-yellow-dark, #cca000);
     font-weight: 700;
-    font-style: italic;
+    font-style: normal;
     margin: 0;
 }

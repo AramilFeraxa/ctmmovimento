@@ -79,7 +79,7 @@
     height: 44px;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 0;
+    border-radius: var(--radius-md);
     color: var(--neutral-white);
     font-size: 16px;
     transition: all var(--transition-base);
@@ -104,7 +104,7 @@
     font-weight: var(--font-regular);
     color: var(--neutral-white);
     margin-bottom: var(--space-2);
-    font-style: italic;
+    font-style: normal;
 }
 
 .contactList {
@@ -121,7 +121,7 @@
     padding: var(--space-3);
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 0;
+    border-radius: var(--radius-md);
     transition: all var(--transition-base);
 }
 
@@ -137,7 +137,7 @@
     width: 36px;
     height: 36px;
     background: rgba(255, 255, 255, 0.05);
-    border-radius: 0;
+    border-radius: var(--radius-md);
     color: var(--accent-gold);
     font-size: 14px;
     flex-shrink: 0;

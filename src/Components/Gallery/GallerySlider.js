@@ -122,11 +122,11 @@ export default function GallerySlider() {
                         ))}
                     </Swiper>
 
-                    <button className={`${styles.navButton} ${styles.navButtonPrev}`} aria-label="Previous slide">
+                    <button type="button" className={`${styles.navButton} ${styles.navButtonPrev}`} aria-label="Poprzednia galeria">
                         <FaChevronLeft />
                     </button>
 
-                    <button className={`${styles.navButton} ${styles.navButtonNext}`} aria-label="Next slide">
+                    <button type="button" className={`${styles.navButton} ${styles.navButtonNext}`} aria-label="Następna galeria">
                         <FaChevronRight />
                     </button>
                 </div>

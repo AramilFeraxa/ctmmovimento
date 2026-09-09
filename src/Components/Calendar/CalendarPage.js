@@ -3,7 +3,8 @@ import EventList from './EventList'
 import dynamic from 'next/dynamic'
 import { useState } from 'react'
 import { events } from '../../data/events'
-import { FaList, FaCalendarAlt, FaTheaterMasks } from 'react-icons/fa'
+import { FaList, FaCalendarAlt } from 'react-icons/fa'
+import { parseEventDate } from '@/utils/formatDate'
 
 const EventCalendar = dynamic(() => import('./EventCalendar'), { ssr: false })
 
@@ -11,61 +12,37 @@ const CalendarPage = ({ filter = 'all' }) => {
     const [view, setView] = useState('list')
 
     const today = new Date()
+    today.setHours(0, 0, 0, 0)
 
     const filteredEvents = events.filter(event => {
-        const eventDate = new Date(event.date)
+        const eventDate = parseEventDate(event.date)
         if (filter === 'past') return eventDate < today
         if (filter === 'future') return eventDate >= today
         return true
     })
 
-    const getTitle = () => {
-        if (filter === 'past') return 'Archiwum wydarzeń'
-        if (filter === 'future') return 'Nadchodzące wydarzenia'
-        return 'Wszystkie wydarzenia'
-    }
-
-    const getSubtitle = () => {
-        if (filter === 'past') return 'Zobacz nasze dotychczasowe spektakle i koncerty'
-        if (filter === 'future') return 'Sprawdź, co przygotowaliśmy dla Ciebie'
-        return 'Kompletny kalendarz wydarzeń CTM Movimento'
-    }
-
     return (
         <div className={styles.wrapper}>
             <div className={styles.header}>
-                <div className={styles.headerContent}>
-                    <div className={styles.iconWrapper}>
-                        <FaTheaterMasks />
-                    </div>
-                    <h2 className={styles.title}>{getTitle()}</h2>
-                    <p className={styles.subtitle}>{getSubtitle()}</p>
-                </div>
-
-                <div className={styles.switcher}>
+                <div className={styles.switcher} aria-label="Sposób wyświetlania wydarzeń">
                     <button
+                        type="button"
                         className={`${styles.switchButton} ${view === 'list' ? styles.active : ''}`}
                         onClick={() => setView('list')}
+                        aria-pressed={view === 'list'}
                     >
                         <FaList />
                         <span>Lista</span>
                     </button>
                     <button
+                        type="button"
                         className={`${styles.switchButton} ${view === 'calendar' ? styles.active : ''}`}
                         onClick={() => setView('calendar')}
+                        aria-pressed={view === 'calendar'}
                     >
                         <FaCalendarAlt />
                         <span>Kalendarz</span>
                     </button>
-                </div>
-            </div>
-
-            <div className={styles.stats}>
-                <div className={styles.statCard}>
-                    <span className={styles.statNumber}>{filteredEvents.length}</span>
-                    <span className={styles.statLabel}>
-                        {filter === 'past' ? 'Zrealizowanych' : filter === 'future' ? 'Nadchodzących' : 'Wszystkich'} wydarzeń
-                    </span>
                 </div>
             </div>
 

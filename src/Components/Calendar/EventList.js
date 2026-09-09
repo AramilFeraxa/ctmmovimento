@@ -1,17 +1,18 @@
 import styles from './EventList.module.css'
 import ShowCard from '../Shows/ShowCard'
 import { FaCalendarTimes, FaClock, FaHistory } from 'react-icons/fa'
+import { parseEventDate } from '@/utils/formatDate'
 
 const EventList = ({ events, filter }) => {
     const today = new Date()
     today.setHours(0, 0, 0, 0)
 
-    const sortedEvents = [...events].sort((a, b) => {
-        return new Date(b.date) - new Date(a.date)
-    })
-
-    const upcomingEvents = sortedEvents.filter(event => new Date(event.date) >= today)
-    const pastEvents = sortedEvents.filter(event => new Date(event.date) < today)
+    const upcomingEvents = events
+        .filter(event => parseEventDate(event.date) >= today)
+        .sort((a, b) => parseEventDate(a.date) - parseEventDate(b.date))
+    const pastEvents = events
+        .filter(event => parseEventDate(event.date) < today)
+        .sort((a, b) => parseEventDate(b.date) - parseEventDate(a.date))
 
     if (events.length === 0) {
         return (
@@ -43,8 +44,8 @@ const EventList = ({ events, filter }) => {
                     </div>
                     <div className={styles.list}>
                         {upcomingEvents.map((event, index) => (
-                            <div key={index} className={styles.cardWrapper}>
-                                <ShowCard show={event} />
+                            <div key={event.id ?? index} className={styles.cardWrapper}>
+                                <ShowCard show={event} index={index} />
                             </div>
                         ))}
                     </div>
@@ -65,8 +66,8 @@ const EventList = ({ events, filter }) => {
                     </div>
                     <div className={`${styles.list} ${styles.pastList}`}>
                         {pastEvents.map((event, index) => (
-                            <div key={index} className={`${styles.cardWrapper} ${styles.pastCard}`}>
-                                <ShowCard show={event} isPast={true} />
+                            <div key={event.id ?? index} className={`${styles.cardWrapper} ${styles.pastCard}`}>
+                                <ShowCard show={event} index={index} />
                                 <div className={styles.pastOverlay}>
                                     <span className={styles.pastLabel}>Archiwum</span>
                                 </div>

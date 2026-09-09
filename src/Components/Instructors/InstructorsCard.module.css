@@ -98,7 +98,7 @@
     height: 48px;
     background: var(--neutral-gray-100);
     color: var(--primary-crimson);
-    border-radius: 0;
+    border-radius: var(--radius-md);
     font-size: 20px;
 }
 
@@ -109,7 +109,7 @@
     color: var(--primary-black);
     margin-bottom: var(--space-1);
     line-height: 1.2;
-    font-style: italic;
+    font-style: normal;
 }
 
 @media (min-width: 768px) {
@@ -149,7 +149,7 @@
     background: var(--neutral-gray-50);
     color: var(--neutral-gray-600);
     font-size: var(--text-xs);
-    border-radius: 0;
+    border-radius: var(--radius-md);
     transition: all var(--transition-base);
 }
 

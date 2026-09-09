@@ -3,6 +3,7 @@ import Link from "next/link";
 import ShowCard from "./ShowCard";
 import styles from "./Shows.module.css";
 import { events } from "../../data/events";
+import { parseEventDate } from "@/utils/formatDate";
 import {
     FaTheaterMasks,
     FaCalendarAlt,
@@ -18,17 +19,21 @@ export default function Shows() {
     const [filter, setFilter] = useState("upcoming");
     const [visibleCount, setVisibleCount] = useState(6);
 
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
     const filteredShows = events.filter((show) => {
         if (filter === "all") return true;
         if (filter === "upcoming") {
-            const showDate = new Date(show.date);
-            return showDate >= new Date();
+            return parseEventDate(show.date) >= today;
         }
         if (filter === "past") {
-            const showDate = new Date(show.date);
-            return showDate < new Date();
+            return parseEventDate(show.date) < today;
         }
         return show.category === filter;
+    }).sort((a, b) => {
+        if (filter === "upcoming") return parseEventDate(a.date) - parseEventDate(b.date);
+        return parseEventDate(b.date) - parseEventDate(a.date);
     });
 
     const visibleShows = filteredShows.slice(0, visibleCount);
@@ -70,6 +75,7 @@ export default function Shows() {
                 <div className={styles.filters}>
                     {filters.map((item) => (
                         <button
+                            type="button"
                             key={item.id}
                             onClick={() => {
                                 setFilter(item.id);
@@ -77,6 +83,7 @@ export default function Shows() {
                             }}
                             className={`${styles.filterButton} ${filter === item.id ? styles.filterActive : ""
                                 }`}
+                            aria-pressed={filter === item.id}
                         >
                             <span className={styles.filterIcon}>{item.icon}</span>
                             {item.label}
@@ -94,7 +101,7 @@ export default function Shows() {
 
                         {hasMore && (
                             <div className={styles.loadMoreContainer}>
-                                <button onClick={loadMore} className={styles.loadMoreButton}>
+                                <button type="button" onClick={loadMore} className={styles.loadMoreButton}>
                                     Załaduj więcej
                                     <FaChevronDown />
                                 </button>

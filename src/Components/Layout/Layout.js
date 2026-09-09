@@ -20,11 +20,18 @@ const Layout = ({ children, seo }) => {
     const canonicalURL = site + canonicalPath;
 
     useEffect(() => {
-        const timer = setTimeout(() => {
-            setLoading(false);
-        }, 1000);
+        const hasSeenPreloader = sessionStorage.getItem("ctm-preloader-shown")
+        if (hasSeenPreloader) {
+            setLoading(false)
+            return
+        }
 
-        return () => clearTimeout(timer);
+        const timer = setTimeout(() => {
+            setLoading(false)
+            sessionStorage.setItem("ctm-preloader-shown", "true")
+        }, 600)
+
+        return () => clearTimeout(timer)
     }, []);
 
     return (

@@ -28,7 +28,7 @@
     height: 64px;
     background: var(--neutral-gray-100);
     color: var(--primary-crimson);
-    border-radius: 0;
+    border-radius: var(--radius-md);
     font-size: 28px;
     margin-bottom: var(--space-5);
 }
@@ -39,7 +39,7 @@
     font-weight: var(--font-regular);
     color: var(--primary-black);
     margin-bottom: var(--space-3);
-    font-style: italic;
+    font-style: normal;
 }
 
 @media (min-width: 768px) {
@@ -50,7 +50,7 @@
 
 .accent {
     color: var(--primary-crimson);
-    font-style: italic;
+    font-style: normal;
 }
 
 .subtitle {
@@ -90,7 +90,7 @@
     color: var(--neutral-gray-900);
     background: var(--neutral-white);
     border: 1px solid var(--neutral-gray-200);
-    border-radius: 0;
+    border-radius: var(--radius-md);
     transition: all var(--transition-base);
 }
 

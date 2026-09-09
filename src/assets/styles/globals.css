@@ -43,6 +43,14 @@
   --gradient-overlay: linear-gradient(180deg, rgba(10, 10, 10, 0.3) 0%, rgba(10, 10, 10, 0.8) 100%);
   --gradient-hero: linear-gradient(135deg, rgba(139, 21, 56, 0.9) 0%, rgba(10, 10, 10, 0.85) 50%, rgba(10, 10, 10, 0.95) 100%);
 
+  /* Spójne aliasy dla starszych modułów */
+  --primary-navy: var(--primary-black-soft);
+  --primary-navy-dark: var(--primary-black);
+  --accent-yellow: var(--accent-gold);
+  --accent-yellow-dark: var(--accent-gold-dark);
+  --gradient-accent: var(--gradient-gold);
+  --font-sans: var(--font-primary);
+
   /* Typografia */
   --font-primary: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Playfair Display', Georgia, serif;
@@ -97,10 +105,10 @@
   --space-32: 8rem;
 
   /* Border radius */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
   --radius-2xl: 1.5rem;
   --radius-full: 9999px;
 
@@ -148,6 +156,26 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+body {
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  max-width: 100%;
+}
+
 /* Typography base styles */
 h1,
 h2,
@@ -190,6 +218,11 @@ h6 {
 p {
   margin-bottom: var(--space-4);
   line-height: var(--leading-relaxed);
+}
+
+.main-layout {
+  min-height: 100vh;
+  transition: opacity var(--transition-base);
 }
 
 a {
@@ -296,8 +329,8 @@ a:hover {
 
 /* Focus styles */
 *:focus-visible {
-  outline: 2px solid var(--accent-gold);
-  outline-offset: 2px;
+  outline: 3px solid var(--accent-gold);
+  outline-offset: 3px;
 }
 
 /* Selection */
@@ -338,8 +371,8 @@ a:hover {
 
 .button {
   display: inline-block;
-  background-color: var(--navy);
-  color: var(--white);
+  background-color: var(--primary-black);
+  color: var(--neutral-white);
   padding: 1rem 2rem;
   border: none;
   border-radius: 8px;
@@ -347,40 +380,32 @@ a:hover {
   font-size: 1rem;
   font-weight: bold;
   transition: background-color 0.3s ease;
-  border: 2px solid var(--navy);
+  border: 2px solid var(--primary-black);
 }
 
 .button:hover {
-  background-color: var(--white);
-  color: var(--navy);
+  background-color: var(--neutral-white);
+  color: var(--primary-black);
 }
 
 .button-yellow {
-  background-color: var(--yellow);
-  color: var(--black);
-  border: 2px solid var(--yellow);
+  background-color: var(--accent-gold);
+  color: var(--primary-black);
+  border: 2px solid var(--accent-gold);
 }
 
 .button-yellow:hover {
-  background-color: var(--white);
-  color: var(--yellow);
+  background-color: var(--neutral-white);
+  color: var(--accent-gold-dark);
 }
 
-.react-calendar__tile {
-  height: 100px !important;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
-  padding: 0.5rem;
-  font-size: 0.95rem;
-  text-align: left;
-}
-
-.react-calendar__tile--now {
-  background: rgba(0, 51, 102, 0.3) !important;
-}
-
-.react-calendar__tile--active {
-  background: var(--navy) !important;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

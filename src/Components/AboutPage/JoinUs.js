@@ -1,5 +1,3 @@
-import { useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
 import styles from "./JoinUs.module.css";
 import img1 from "../../assets/images/joinus1.jpg";
@@ -18,7 +16,6 @@ import {
     FaUserGraduate,
     FaPhone,
     FaArrowRight,
-    FaCheckCircle,
     FaQuoteLeft,
 } from "react-icons/fa";
 
@@ -109,7 +106,9 @@ export default function JoinUs() {
                         <div className={styles.videoWrapper}>
                             <iframe
                                 src="https://www.youtube.com/embed/ZwMupm29ksA"
-                                title="CTM Movimento"
+                                title="Zobacz, jak wygląda CTM Movimento"
+                                loading="lazy"
+                                referrerPolicy="strict-origin-when-cross-origin"
                                 frameBorder="0"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                 allowFullScreen
@@ -135,16 +134,21 @@ export default function JoinUs() {
 
                 <section className={styles.introSection}>
                     <div className={styles.introText}>
+                        <h2 className={styles.introTitle}>Twoje miejsce na scenie</h2>
                         <p className={styles.introParagraph}>
                             Marzysz o scenie? Uwielbiasz śpiewać, tańczyć lub grać w teatrze?
                             Niezależnie od wieku – CTM Movimento czeka właśnie na Ciebie!
                         </p>
+                        <div className={styles.introActions}>
+                            <a href="#kontakt" className={styles.introPrimary}>Zapytaj o zajęcia</a>
+                            <a href="#grupy" className={styles.introSecondary}>Poznaj grupy</a>
+                        </div>
                     </div>
                     <div className={styles.introImages}>
                         <div className={styles.introImage}>
                             <Image
                                 src={img1}
-                                alt="CTM Movimento"
+                                alt="Uczestnicy CTM Movimento podczas występu"
                                 fill
                                 sizes="(max-width: 768px) 100vw, 50vw"
                                 style={{ objectFit: "cover" }}
@@ -153,7 +157,7 @@ export default function JoinUs() {
                         <div className={styles.introImage}>
                             <Image
                                 src={img2}
-                                alt="CTM Movimento"
+                                alt="Zespół CTM Movimento na scenie"
                                 fill
                                 sizes="(max-width: 768px) 100vw, 50vw"
                                 style={{ objectFit: "cover" }}
@@ -162,7 +166,7 @@ export default function JoinUs() {
                     </div>
                 </section>
 
-                <section className={styles.groupsSection}>
+                <section className={styles.groupsSection} id="grupy">
                     <h2 className={styles.sectionTitle}>
                         Dla <span className={styles.accent}>kogo?</span>
                     </h2>
@@ -171,13 +175,13 @@ export default function JoinUs() {
                         musisz mieć doświadczenia – liczy się pasja i chęć tworzenia!
                     </p>
                     <div className={styles.groupsGrid}>
-                        {groups.map((group, index) => (
-                            <div key={index} className={styles.groupCard}>
-                                <div className={styles.groupIcon}>{group.icon}</div>
+                        {groups.map((group) => (
+                            <article key={group.title} className={styles.groupCard}>
+                                <div className={styles.groupIcon} aria-hidden="true">{group.icon}</div>
                                 <h3 className={styles.groupTitle}>{group.title}</h3>
-                                <p className={styles.groupDescription}>{group.description}</p>
                                 <span className={styles.groupAge}>{group.age}</span>
-                            </div>
+                                <p className={styles.groupDescription}>{group.description}</p>
+                            </article>
                         ))}
                     </div>
                     <div className={styles.groupImage}>
@@ -195,15 +199,16 @@ export default function JoinUs() {
                     <h2 className={styles.sectionTitle}>
                         Dlaczego <span className={styles.accent}>warto?</span>
                     </h2>
+                    <p className={styles.sectionSubtitle}>Rozwijasz umiejętności i od początku stajesz się częścią zespołu.</p>
                     <div className={styles.benefitsGrid}>
-                        {benefits.map((benefit, index) => (
-                            <div key={index} className={styles.benefitCard}>
-                                <div className={styles.benefitIcon}>{benefit.icon}</div>
+                        {benefits.map((benefit) => (
+                            <article key={benefit.title} className={styles.benefitCard}>
+                                <div className={styles.benefitIcon} aria-hidden="true">{benefit.icon}</div>
                                 <h3 className={styles.benefitTitle}>{benefit.title}</h3>
                                 <p className={styles.benefitDescription}>
                                     {benefit.description}
                                 </p>
-                            </div>
+                            </article>
                         ))}
                     </div>
                     <div className={styles.benefitImage}>
@@ -221,20 +226,21 @@ export default function JoinUs() {
                     <h2 className={styles.sectionTitle}>
                         Co Cię <span className={styles.accent}>czeka?</span>
                     </h2>
+                    <p className={styles.sectionSubtitle}>Zajęcia indywidualne i grupowe dopasowane do wieku oraz kierunku rozwoju.</p>
                     <div className={styles.classesGrid}>
-                        {classes.map((item, index) => (
-                            <div key={index} className={styles.classCard}>
-                                <div className={styles.classIcon}>{item.icon}</div>
+                        {classes.map((item) => (
+                            <article key={item.title} className={styles.classCard}>
+                                <div className={styles.classIcon} aria-hidden="true">{item.icon}</div>
                                 <div className={styles.classContent}>
                                     <h3 className={styles.classTitle}>{item.title}</h3>
                                     <p className={styles.classDescription}>{item.description}</p>
                                 </div>
-                            </div>
+                            </article>
                         ))}
                     </div>
                 </section>
 
-                <section className={styles.contactSection}>
+                <section className={styles.contactSection} id="kontakt">
                     <div className={styles.contactContent}>
                         <div className={styles.contactInfo}>
                             <h2 className={styles.contactTitle}>
@@ -245,13 +251,19 @@ export default function JoinUs() {
                                 MDK Czechowice-Dziedzice.
                             </p>
                             <div className={styles.contactButtons}>
-                                <a href="tel:322153285" className={styles.contactButton}>
+                                <a href="tel:+48322153285" className={styles.contactButton}>
                                     <FaPhone />
-                                    32 215 32 85
+                                    <span className={styles.contactButtonText}>
+                                        <small>Sekretariat MDK</small>
+                                        <strong>32 215 32 85</strong>
+                                    </span>
                                 </a>
-                                <a href="tel:691690816" className={styles.contactButton}>
+                                <a href="tel:+48691690816" className={styles.contactButton}>
                                     <FaPhone />
-                                    691 690 816
+                                    <span className={styles.contactButtonText}>
+                                        <small>Zapisy i informacje</small>
+                                        <strong>691 690 816</strong>
+                                    </span>
                                 </a>
                             </div>
                         </div>
@@ -274,7 +286,7 @@ export default function JoinUs() {
                         <p className={styles.ctaText}>
                             Nie czekaj – rozpocznij swoją artystyczną podróż już dziś!
                         </p>
-                        <a href="tel:322153285" className={styles.ctaButton}>
+                        <a href="tel:+48322153285" className={styles.ctaButton}>
                             Zadzwoń i zapisz się
                             <FaArrowRight />
                         </a>

@@ -355,5 +355,27 @@ export const events = [
         image: bzik2026.src,
         category: 'concert',
         link: 'https://biletyna.pl/event/view/id/658376',
-    }
+    },
+    {
+        id: 33,
+        title: 'Upiór w operze - koncert performatywny',
+        date: '2026-10-24',
+        time: '',
+        location: 'MDK Czechowice-Dziedzice',
+        description: 'Spektakl w formie koncertu performatywnego, oparty na motywach musicalu "Upiór w operze".',
+        image: plakatUniversal.src,
+        category: 'concert',
+        link: '',
+    },
+    {
+        id: 34,
+        title: 'Upiór w operze - koncert performatywny',
+        date: '2026-10-25',
+        time: '',
+        location: 'MDK Czechowice-Dziedzice',
+        description: 'Spektakl w formie koncertu performatywnego, oparty na motywach musicalu "Upiór w operze".',
+        image: plakatUniversal.src,
+        category: 'concert',
+        link: '',
+    },
 ];

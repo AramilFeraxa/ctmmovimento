@@ -12,7 +12,7 @@
 }
 
 .pastSection {
-    opacity: 0.9;
+    opacity: 1;
 }
 
 /* Section Header */
@@ -23,7 +23,7 @@
     padding: var(--space-6);
     background: var(--gradient-primary);
     border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-md);
 }
 
 .sectionIcon {
@@ -107,7 +107,7 @@
 }
 
 .pastList {
-    opacity: 0.8;
+    opacity: 1;
 }
 
 /* Card Wrapper */
@@ -129,7 +129,7 @@
 .pastLabel {
     display: inline-flex;
     padding: var(--space-2) var(--space-4);
-    background: rgba(0, 0, 0, 0.8);
+    background: rgba(10, 10, 10, 0.86);
     backdrop-filter: blur(10px);
     color: var(--neutral-white);
     font-size: var(--text-xs);

@@ -32,6 +32,7 @@ export default function InstructorList() {
                         <FaSearch className={styles.searchIcon} />
                         <input
                             type="text"
+                            aria-label="Szukaj instruktora"
                             placeholder="Szukaj instruktora..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}

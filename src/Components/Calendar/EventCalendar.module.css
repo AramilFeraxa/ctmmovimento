@@ -6,7 +6,7 @@
 
 @media (min-width: 1024px) {
     .wrapper {
-        grid-template-columns: 500px 1fr;
+        grid-template-columns: minmax(440px, 520px) 1fr;
         /* Zwiększone z 400px do 500px */
         gap: var(--space-12);
     }
@@ -14,9 +14,9 @@
 
 @media (min-width: 1280px) {
     .wrapper {
-        grid-template-columns: 600px 1fr;
+        grid-template-columns: 540px 1fr;
         /* Jeszcze szerszy na dużych ekranach */
-        gap: var(--space-16);
+        gap: var(--space-12);
     }
 }
 
@@ -31,7 +31,7 @@
     display: flex;
     align-items: center;
     gap: var(--space-3);
-    padding: var(--space-4);
+    padding: var(--space-4) var(--space-5);
     background: var(--gradient-primary);
     border-radius: var(--radius-xl);
 }
@@ -52,8 +52,9 @@
     width: 100%;
     border: none !important;
     border-radius: var(--radius-2xl) !important;
-    box-shadow: var(--shadow-xl) !important;
-    padding: var(--space-8) !important;
+    box-shadow: var(--shadow-md) !important;
+    border: 1px solid var(--neutral-gray-200) !important;
+    padding: var(--space-6) !important;
     /* Zwiększony padding */
     background: var(--neutral-white) !important;
     font-family: var(--font-sans) !important;
@@ -67,15 +68,15 @@
 }
 
 .calendar :global(.react-calendar__navigation button) {
-    min-width: 52px;
+    min-width: 48px;
     /* Zwiększone */
-    height: 52px;
+    height: 48px;
     /* Zwiększone */
     background: var(--neutral-gray-100);
     color: var(--primary-navy);
     border: none;
     border-radius: var(--radius-lg);
-    font-size: var(--text-lg);
+    font-size: var(--text-base);
     /* Większy font */
     font-weight: var(--font-bold);
     cursor: pointer;
@@ -96,17 +97,17 @@
 .calendar :global(.react-calendar__month-view__weekdays) {
     text-align: center;
     font-weight: var(--font-bold);
-    font-size: var(--text-base);
+    font-size: var(--text-sm);
     /* Większy font */
     color: var(--neutral-gray-600);
     text-transform: uppercase;
     letter-spacing: var(--tracking-wide);
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-3);
     /* Większy margines */
 }
 
 .calendar :global(.react-calendar__month-view__weekdays__weekday) {
-    padding: var(--space-3);
+    padding: var(--space-2);
     /* Większy padding */
 }
 
@@ -117,7 +118,7 @@
 /* Tiles */
 .calendar :global(.react-calendar__tile) {
     position: relative;
-    height: 70px;
+    height: 62px;
     /* Zwiększone z 60px */
     display: flex;
     align-items: center;
@@ -126,7 +127,7 @@
     color: var(--neutral-gray-900);
     border: none;
     border-radius: var(--radius-lg);
-    font-size: var(--text-lg);
+    font-size: var(--text-base);
     /* Większy font */
     font-weight: var(--font-medium);
     cursor: pointer;
@@ -153,12 +154,12 @@
 
 /* Marked dates */
 .calendar :global(.react-calendar__tile).marked {
-    background: rgba(255, 215, 0, 0.1);
+    background: rgba(201, 169, 98, 0.16);
     font-weight: var(--font-bold);
 }
 
 .calendar :global(.react-calendar__tile).marked:hover {
-    background: rgba(255, 215, 0, 0.2);
+    background: rgba(201, 169, 98, 0.28);
 }
 
 .calendar :global(.react-calendar__tile:disabled) {
@@ -183,15 +184,15 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 24px;
+    min-width: 18px;
     /* Zwiększone */
-    height: 24px;
+    height: 18px;
     /* Zwiększone */
-    padding: 0 8px;
+    padding: 0 5px;
     /* Zwiększone */
     background: var(--accent-yellow);
     color: var(--primary-navy);
-    font-size: 12px;
+    font-size: 10px;
     /* Większy font */
     font-weight: var(--font-bold);
     border-radius: var(--radius-full);
@@ -211,7 +212,7 @@
     padding: var(--space-6);
     background: var(--gradient-primary);
     border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-md);
 }
 
 .eventsIcon {
@@ -234,8 +235,10 @@
 }
 
 .eventsDate {
-    font-size: var(--text-sm);
-    color: rgba(255, 255, 255, 0.8);
+    font-size: var(--text-base);
+    font-weight: var(--font-semibold);
+    color: var(--accent-gold-light);
+    margin-bottom: 0;
 }
 
 .eventsBadge {
@@ -262,10 +265,14 @@
 }
 
 .eventsList>* {
-    width: 70%;
+    width: min(100%, 430px);
 }
 
 @media (max-width: 768px) {
+    .calendar {
+        padding: var(--space-3) !important;
+    }
+
     .eventsList>* {
         width: 100%;
     }
