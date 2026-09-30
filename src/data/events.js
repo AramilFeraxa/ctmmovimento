@@ -24,6 +24,7 @@ import charyt26 from '../assets/images/plakaty/charyt26.jpg'
 import koncertSwiateczny from '../assets/images/plakaty/koncert-swiateczny-26.jpg'
 import obywatelka from '../assets/images/plakaty/lata80.jpg'
 import bzik2026 from '../assets/images/plakaty/bzik2026.jpg'
+import upior from '../assets/images/plakaty/upior_w_operze.jpg'
 
 export const events = [
     {
@@ -360,22 +361,22 @@ export const events = [
         id: 33,
         title: 'Upiór w operze - koncert performatywny',
         date: '2026-10-24',
-        time: '',
+        time: '15:00',
         location: 'MDK Czechowice-Dziedzice',
         description: 'Spektakl w formie koncertu performatywnego, oparty na motywach musicalu "Upiór w operze".',
-        image: plakatUniversal.src,
+        image: upior.src,
         category: 'concert',
-        link: '',
+        link: 'https://biletyna.pl/event/view/id/706179',
     },
     {
         id: 34,
         title: 'Upiór w operze - koncert performatywny',
         date: '2026-10-25',
-        time: '',
+        time: '15:00',
         location: 'MDK Czechowice-Dziedzice',
         description: 'Spektakl w formie koncertu performatywnego, oparty na motywach musicalu "Upiór w operze".',
-        image: plakatUniversal.src,
+        image: upior.src,
         category: 'concert',
-        link: '',
+        link: 'https://biletyna.pl/event/view/id/706181',
     },
 ];
