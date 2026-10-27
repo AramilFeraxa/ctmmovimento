@@ -1,12 +1,9 @@
-import { useEffect, useState } from "react";
-import Preloader from "./Preloader";
 import Head from "next/head";
 import Navbar from "../Navbar/Navbar";
 import Footer from "../Footer/Footer";
 import { useRouter } from "next/router";
 
 const Layout = ({ children, seo }) => {
-    const [loading, setLoading] = useState(true);
     const defaultSeo = {
         title: "Czechowicki Teatr Muzyczny Movimento",
         description: "Oficjalna strona Czechowickiego Teatru Muzycznego Movimento"
@@ -14,25 +11,11 @@ const Layout = ({ children, seo }) => {
     const { title: pageTitle, description } = seo || defaultSeo;
 
     const site = "https://ctmmovimento.pl";
-    const { pathname } = useRouter();
-    let canonicalPath = pathname.endsWith('/') ? pathname : pathname + '/';
+    const { asPath } = useRouter();
+    const path = asPath.split(/[?#]/)[0];
+    let canonicalPath = path.endsWith('/') ? path : path + '/';
 
     const canonicalURL = site + canonicalPath;
-
-    useEffect(() => {
-        const hasSeenPreloader = sessionStorage.getItem("ctm-preloader-shown")
-        if (hasSeenPreloader) {
-            setLoading(false)
-            return
-        }
-
-        const timer = setTimeout(() => {
-            setLoading(false)
-            sessionStorage.setItem("ctm-preloader-shown", "true")
-        }, 600)
-
-        return () => clearTimeout(timer)
-    }, []);
 
     return (
         <>
@@ -47,8 +30,7 @@ const Layout = ({ children, seo }) => {
                 <meta property="og:description" content="Oficjalna strona Czechowickiego Teatru Muzycznego Movimento" />
                 <meta property="og:image" content="https://ctmmovimento.pl/opengraph.jpeg" />
             </Head>
-            <Preloader loading={loading} />
-            <main style={{ opacity: loading ? 0 : 1 }} className="main-layout">
+            <main className="main-layout">
                 <Navbar />
                 {children}
                 <Footer />

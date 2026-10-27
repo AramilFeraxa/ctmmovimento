@@ -163,17 +163,21 @@
 
 /* Grid */
 .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: var(--space-6);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
     margin-bottom: var(--space-12);
 }
+.grid > * { flex:0 1 380px; }
 
-@media (max-width: 640px) {
-    .grid {
-        grid-template-columns: 1fr;
-    }
-}
+.badge { border:0; border-bottom:2px solid var(--primary-crimson); padding:0 0 7px; }
+.filterButton { border-radius:0; background:transparent; border:0; border-bottom:1px solid #cfc9c0; padding:10px 13px; }
+.filterButton:hover { border-color:var(--primary-crimson); }
+.filterActive { background:transparent; color:var(--primary-crimson); border-color:var(--primary-crimson); }
+.filterIcon { display:none; }
+.viewAllButton,.loadMoreButton { border-radius:0; }
+.decorations { display:none; }
 
 /* Load More */
 .loadMoreContainer {

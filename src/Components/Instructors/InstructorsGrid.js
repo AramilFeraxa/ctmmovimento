@@ -2,7 +2,7 @@ import { useState } from 'react';
 import styles from './InstructorsGrid.module.css';
 import instructorsData from '../../data/instructors';
 import InstructorCard from './InstructorsCard';
-import { FaUsers, FaSearch } from 'react-icons/fa';
+import { FaSearch } from 'react-icons/fa';
 
 export default function InstructorList() {
     const [searchTerm, setSearchTerm] = useState('');
@@ -16,9 +16,6 @@ export default function InstructorList() {
         <section className={styles.wrapper}>
             <div className={styles.header}>
                 <div className={styles.headerContent}>
-                    <div className={styles.iconWrapper}>
-                        <FaUsers />
-                    </div>
                     <h2 className={styles.title}>
                         Nasi <span className={styles.accent}>Instruktorzy</span>
                     </h2>

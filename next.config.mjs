@@ -7,6 +7,7 @@ export default (phase) => {
     */
     const nextConfig = {
         output: 'export',
+        distDir: isDev ? '.next-dev' : '.next',
         compiler: {
             styledComponents: true
         },

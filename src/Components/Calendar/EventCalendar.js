@@ -126,7 +126,7 @@ export default function EventCalendar({ events, filter = 'all' }) {
                 <div className={styles.eventsList}>
                     {filteredEvents.length > 0 ? (
                         filteredEvents.map((e, i) => (
-                            <ShowCard key={i} show={e} />
+                            <ShowCard key={e.id ?? i} show={e} compact />
                         ))
                     ) : (
                         <div className={styles.noEvents}>

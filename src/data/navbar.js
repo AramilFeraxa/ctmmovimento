@@ -51,4 +51,9 @@ export const navbarData = [
         path: "/galeria",
         submenu: null,
     },
+    {
+        name: "Spektakle",
+        path: "/spektakle",
+        submenu: null,
+    },
 ];

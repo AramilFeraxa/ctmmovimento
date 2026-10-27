@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { useRouter } from 'next/router'
 import { galleries } from '../../data/galleries'
 import styles from '../../Components/Gallery/GalleryPage.module.css'
@@ -11,9 +11,41 @@ export default function GalleryPage({ gallery }) {
     const [allLoaded, setAllLoaded] = useState(false)
     const [lightbox, setLightbox] = useState(null)
     const [preloaded, setPreloaded] = useState({})
+    const [columnCount, setColumnCount] = useState(4)
+    const [galleryWidth, setGalleryWidth] = useState(0)
+    const galleryRef = useRef(null)
 
     const images = gallery?.images || []
     const total = images.length
+
+    useEffect(() => {
+        const updateColumnCount = () => {
+            setColumnCount(window.innerWidth <= 640 ? 2 : window.innerWidth <= 1024 ? 3 : 4)
+        }
+        updateColumnCount()
+        window.addEventListener('resize', updateColumnCount)
+        return () => window.removeEventListener('resize', updateColumnCount)
+    }, [])
+
+    useEffect(() => {
+        if (!galleryRef.current) return
+        const observer = new ResizeObserver(([entry]) => setGalleryWidth(entry.contentRect.width))
+        observer.observe(galleryRef.current)
+        return () => observer.disconnect()
+    }, [])
+
+    const gap = columnCount === 2 ? 7 : 10
+    const rowHeight = 8
+    const tileWidth = galleryWidth > 0 ? (galleryWidth - gap * (columnCount - 1)) / columnCount : 250
+    const columnHeights = Array(columnCount).fill(0)
+    const positions = images.map(img => {
+        const column = columnHeights.indexOf(Math.min(...columnHeights))
+        const ratio = Number.isFinite(img.aspectRatio) && img.aspectRatio > 0 ? img.aspectRatio : 1
+        const span = Math.max(1, Math.ceil((tileWidth / ratio + gap) / (rowHeight + gap)))
+        const row = columnHeights[column] + 1
+        columnHeights[column] += span
+        return { column, row, span }
+    })
 
     useEffect(() => {
         if (total === 0) { setAllLoaded(true); return }
@@ -82,16 +114,21 @@ export default function GalleryPage({ gallery }) {
                     <p className={styles.subtitle}>Galeria zdjęć</p>
                     <h1>{gallery.title}</h1>
 
-                    <div className={styles.masonry}>
-                        {images.map((img, i) => (
+                    <div className={styles.masonry} ref={galleryRef}>
+                        {images.map((img, index) => (
                             <div
-                                key={i}
+                                key={index}
                                 className={`${styles.item} ${img.isPortrait ? styles.portrait : styles.landscape}`}
-                                onClick={() => openLightbox(i)}
+                                style={{
+                                    gridColumnStart: positions[index].column + 1,
+                                    gridRowStart: positions[index].row,
+                                    gridRowEnd: `span ${positions[index].span}`,
+                                }}
+                                onClick={() => openLightbox(index)}
                             >
                                 <img
                                     src={img.thumb}
-                                    alt={`Zdjęcie ${i + 1}`}
+                                    alt={`Zdjęcie ${index + 1}`}
                                 />
                             </div>
                         ))}
@@ -167,126 +204,69 @@ export async function getStaticProps({ params }) {
         const path = require('path')
         const dir = path.join(process.cwd(), 'public', gallery.folder)
         const thumbDir = path.join(process.cwd(), 'public', 'thumbs', gallery.folder)
-        const maxBytes = 10 * 1024 * 1024
-
         try {
             const sharp = require('sharp')
-            const files = fs.readdirSync(dir).filter(f => /\.(jpe?g|png|webp|gif)$/i.test(f))
+            const files = fs.readdirSync(dir)
+                .filter(f => /\.(jpe?g|png|webp|gif)$/i.test(f) && !f.includes('__tmp'))
+                .sort((a, b) => a.localeCompare(b, 'pl', { numeric: true }))
             fs.mkdirSync(thumbDir, { recursive: true })
 
-            images = await Promise.all(files.map(async (filename) => {
+            for (const filename of files) {
                 const srcPath = path.join(dir, filename)
-                let sourcePathForUse = srcPath
-                let sourceUrlForUse = `/${gallery.folder}/${encodeURIComponent(filename)}`
-                const ext = path.extname(filename)
-                const lowerExt = ext.toLowerCase()
-                const baseName = path.basename(filename, ext)
+                const sourceUrl = `/${gallery.folder}/${encodeURIComponent(filename)}`
                 const thumbFilename = filename.replace(/\s+/g, '_').replace(/\.(png|gif|webp)$/i, '.jpg')
                 const thumbPath = path.join(thumbDir, thumbFilename)
 
                 let isPortrait = false
+                let aspectRatio = 1
                 try {
-                    const srcStat = fs.statSync(srcPath)
-                    const srcTooLarge = srcStat.size > maxBytes
-
-                    if (srcTooLarge) {
-                        const srcMeta = await sharp(srcPath).metadata()
-                        let width = srcMeta.width || 1
-                        let height = srcMeta.height || 1
-                        if ([5, 6, 7, 8].includes(srcMeta.orientation)) [width, height] = [height, width]
-                        const ratio = Math.sqrt(maxBytes / srcStat.size)
-                        let targetWidth = width
-                        let quality = 90
-                        const tempPath = path.join(dir, `${baseName}__tmp${ext}`)
-
-                        const writeScaled = async (outPath, outWidth, outQuality) => {
-                            let pipeline = sharp(srcPath, { animated: true })
-                                .rotate()
-                                .resize({ width: outWidth, withoutEnlargement: true })
-
-                            if (lowerExt === '.jpg' || lowerExt === '.jpeg') {
-                                pipeline = pipeline.jpeg({ quality: outQuality, mozjpeg: true })
-                            } else if (lowerExt === '.webp') {
-                                pipeline = pipeline.webp({ quality: outQuality })
-                            } else if (lowerExt === '.png') {
-                                pipeline = pipeline.png({ compressionLevel: 9, quality: Math.max(50, outQuality) })
-                            } else if (lowerExt === '.gif') {
-                                pipeline = pipeline.gif()
-                            }
-                            await pipeline.toFile(outPath)
-                        }
-
-                        await writeScaled(tempPath, targetWidth, quality)
-                        let resizedStat = fs.statSync(tempPath)
-
-                        // 1) Try reducing quality first (preserve dimensions).
-                        while (resizedStat.size > maxBytes && quality > 60) {
-                            quality = Math.max(60, quality - 5)
-                            await writeScaled(tempPath, targetWidth, quality)
-                            resizedStat = fs.statSync(tempPath)
-                        }
-
-                        // 2) If still too large, reduce dimensions gradually.
-                        let attempts = 0
-                        while (resizedStat.size > maxBytes && attempts < 10) {
-                            if (attempts === 0) {
-                                targetWidth = Math.max(1, Math.floor(width * Math.max(ratio, 0.9)))
-                            } else {
-                                targetWidth = Math.max(1, Math.floor(targetWidth * 0.95))
-                            }
-                            await writeScaled(tempPath, targetWidth, quality)
-                            resizedStat = fs.statSync(tempPath)
-                            attempts++
-                        }
-
-                        if (fs.existsSync(tempPath)) {
-                            fs.copyFileSync(tempPath, srcPath)
-                            fs.unlinkSync(tempPath)
-                        }
-                    }
-
-                    const meta = await sharp(sourcePathForUse).metadata()
+                    const meta = await sharp(srcPath).metadata()
                     let w = meta.width || 1
                     let h = meta.height || 1
                     if ([5, 6, 7, 8].includes(meta.orientation)) [w, h] = [h, w]
                     isPortrait = h > w
+                    aspectRatio = w / h
 
-                    const thumbNeedsUpdate = !fs.existsSync(thumbPath) || fs.statSync(thumbPath).mtimeMs < fs.statSync(sourcePathForUse).mtimeMs
+                    const thumbNeedsUpdate = !fs.existsSync(thumbPath) || fs.statSync(thumbPath).mtimeMs < fs.statSync(srcPath).mtimeMs
                     if (thumbNeedsUpdate) {
-                        await sharp(sourcePathForUse)
+                        await sharp(srcPath)
                             .rotate()
                             .resize({ width: 400, withoutEnlargement: true })
-                            .jpeg({ quality: 25 })
+                            .jpeg({ quality: 70, mozjpeg: true })
                             .toFile(thumbPath)
                     }
                 } catch (imgErr) {
                     console.warn(`Thumbnail error for ${filename}:`, imgErr.message)
                     if (!fs.existsSync(thumbPath)) {
-                        fs.copyFileSync(sourcePathForUse, thumbPath)
+                        fs.copyFileSync(srcPath, thumbPath)
                     }
                 }
 
-                return {
-                    src: sourceUrlForUse,
+                images.push({
+                    src: sourceUrl,
                     thumb: `/thumbs/${gallery.folder}/${thumbFilename}`,
                     isPortrait,
-                }
-            }))
+                    aspectRatio: aspectRatio || 1,
+                })
+            }
         } catch (e) {
             console.warn('Sharp not available, using originals:', e.message)
             try {
-                const files = fs.readdirSync(dir).filter(f => /\.(jpe?g|png|webp|gif)$/i.test(f))
+                const files = fs.readdirSync(dir)
+                    .filter(f => /\.(jpe?g|png|webp|gif)$/i.test(f) && !f.includes('__tmp'))
+                    .sort((a, b) => a.localeCompare(b, 'pl', { numeric: true }))
                 images = files.map(f => ({
                     src: `/${gallery.folder}/${encodeURIComponent(f)}`,
                     thumb: `/${gallery.folder}/${encodeURIComponent(f)}`,
                     isPortrait: false,
+                    aspectRatio: 1,
                 }))
             } catch (_) { }
         }
     } else if (gallery.images) {
         images = gallery.images.map(img => {
             const srcUrl = typeof img === 'string' ? img : (img?.src || '')
-            return { src: srcUrl, thumb: srcUrl, isPortrait: false }
+            return { src: srcUrl, thumb: srcUrl, isPortrait: false, aspectRatio: 1 }
         })
     }
 

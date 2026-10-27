@@ -1,163 +1,52 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import styles from "./Hero.module.css";
-import heroImage1 from '../../assets/images/zakonnica.jpg';
-import { FaStar, FaArrowRight, FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import heroImage from "../../assets/images/zakonnica.jpg";
+import { events } from "../../data/events";
+import { parseEventDate } from "@/utils/formatDate";
 
-export default function Hero() {
-    const [isVisible, setIsVisible] = useState(false);
-    const [currentSlide, setCurrentSlide] = useState(0);
+const formatDay = (date) => new Intl.DateTimeFormat("pl-PL", { day: "2-digit" }).format(parseEventDate(date));
+const formatMonth = (date) => new Intl.DateTimeFormat("pl-PL", { month: "short" }).format(parseEventDate(date)).replace(".", "");
 
-    const slides = [
-        {
-            title: "CTM Movimento",
-            subtitle: "Teatr Muzyczny",
-            description: "Muzyka, sztuka, pasja",
-            cta: "Zobacz repertuar",
-            ctaLink: "/kalendarz",
-            secondaryCta: "O teatrze",
-            secondaryCtaLink: "/o-nas",
-            image: heroImage1
-        },
-        {
-            title: "Spektakle i występy",
-            subtitle: "Niezapomniane przeżycia",
-            description: "Odkryj swoją miłość do teatru",
-            cta: "Dołącz do nas",
-            ctaLink: "/o-nas/dolacz",
-            secondaryCta: "Nasze występy",
-            secondaryCtaLink: "/galeria",
-            image: heroImage1
-        },
-        {
-            title: "Zajęcia i warsztaty",
-            subtitle: "Rozwój artystyczny",
-            description: "Śpiew, aktorstwo - rozwijaj swój talent z nami",
-            cta: "Poznaj instruktorów",
-            ctaLink: "/instruktorzy",
-            secondaryCta: "Nasze występy",
-            secondaryCtaLink: "/kalendarz/aktualne",
-            image: heroImage1
-        },
-    ];
-
+export default function Hero({ buildDate }) {
+    const [today, setToday] = useState(() => parseEventDate(buildDate));
     useEffect(() => {
-        setIsVisible(true);
+        const now = new Date();
+        now.setHours(0, 0, 0, 0);
+        setToday(now);
     }, []);
 
-    useEffect(() => {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-        const interval = setInterval(() => {
-            setCurrentSlide((prev) => (prev + 1) % slides.length);
-        }, 7000);
-
-        return () => clearInterval(interval);
-    }, [slides.length]);
-
-    const goToSlide = (index) => {
-        setCurrentSlide(index);
-    };
-
-    const nextSlide = () => {
-        setCurrentSlide((prev) => (prev + 1) % slides.length);
-    };
-
-    const prevSlide = () => {
-        setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
-    };
+    const upcoming = events
+        .filter((event) => parseEventDate(event.date) >= today)
+        .sort((a, b) => parseEventDate(a.date) - parseEventDate(b.date))
+        .slice(0, 2);
 
     return (
-        <section className={styles.hero}>
-            <div className={styles.backgroundImages}>
-                {slides.map((slide, index) => (
-                    <div
-                        key={index}
-                        className={`${styles.backgroundImage} ${currentSlide === index ? styles.backgroundImageActive : ""
-                            }`}
-                    >
-                        <Image
-                            src={slide.image}
-                            alt={slide.title}
-                            fill
-                            priority={index === 0}
-                            quality={90}
-                            style={{ objectFit: "cover" }}
-                        />
-                        <div className={styles.overlay}></div>
-                    </div>
-                ))}
+        <section className={styles.hero} aria-labelledby="hero-title">
+            <div className={styles.photo}>
+                <Image src={heroImage} alt="Artyści CTM Movimento podczas spektaklu" fill priority sizes="100vw" />
             </div>
-
-            <div className={styles.shapes}>
-                <div className={`${styles.shape} ${styles.shape1}`}></div>
-                <div className={`${styles.shape} ${styles.shape2}`}></div>
-                <div className={`${styles.shape} ${styles.shape3}`}></div>
-            </div>
-
             <div className={styles.container}>
-                <div className={`${styles.content} ${isVisible ? styles.visible : ""}`}>
-                    <div className={styles.slideContent} key={currentSlide}>
-                        <span className={styles.badge}>
-                            <FaStar />
-                            {slides[currentSlide].subtitle}
-                        </span>
-
-                        <h1 className={styles.title}>{slides[currentSlide].title}</h1>
-
-                        <p className={styles.description}>
-                            {slides[currentSlide].description}
-                        </p>
-
-                        <div className={styles.buttons}>
-                            <Link href={slides[currentSlide].ctaLink} className={styles.primaryButton}>
-                                {slides[currentSlide].cta}
-                                <FaArrowRight />
-                            </Link>
-
-                            <Link
-                                href={slides[currentSlide].secondaryCtaLink}
-                                className={styles.secondaryButton}
-                            >
-                                {slides[currentSlide].secondaryCta}
-                            </Link>
-                        </div>
+                <div className={styles.intro}>
+                    <span className={styles.kicker}>Czechowicki Teatr Muzyczny</span>
+                    <h1 id="hero-title">Movimento</h1>
+                    <p>Z pasji do muzyki i teatru.</p>
+                    <div className={styles.actions}>
+                        <Link href="/kalendarz/aktualne" className={styles.primaryLink}>Zobacz repertuar <span aria-hidden="true">↗</span></Link>
+                        <Link href="/o-nas" className={styles.secondaryLink}>Poznaj teatr <span aria-hidden="true">→</span></Link>
                     </div>
                 </div>
-
-                <div className={styles.controls}>
-                    <button
-                        type="button"
-                        onClick={prevSlide}
-                        className={styles.controlButton}
-                        aria-label="Poprzedni slajd"
-                    >
-                        <FaChevronLeft />
-                    </button>
-
-                    <div className={styles.dots}>
-                        {slides.map((_, index) => (
-                            <button
-                                type="button"
-                                key={index}
-                                onClick={() => goToSlide(index)}
-                                className={`${styles.dot} ${currentSlide === index ? styles.dotActive : ""
-                                    }`}
-                                aria-label={`Przejdź do slajdu ${index + 1}`}
-                            />
-                        ))}
+                {upcoming.length > 0 &&
+                    <div className={styles.agenda}>
+                        <div className={styles.agendaHeading}><span>Wkrótce zagramy</span><Link href="/kalendarz/aktualne">Pełny repertuar <span aria-hidden="true">↗</span></Link></div>
+                        <div className={styles.eventList}>{upcoming.map((event) => <article key={event.id} className={styles.event}>
+                            <div className={styles.date}><strong>{formatDay(event.date)}</strong><span>{formatMonth(event.date)}</span></div>
+                            <div className={styles.eventInfo}><h2>{event.title}</h2><p>{event.time} · {event.location}</p></div>
+                            <Link href={event.link || "/kalendarz"} target={event.link?.startsWith("http") ? "_blank" : undefined} rel={event.link?.startsWith("http") ? "noopener noreferrer" : undefined} className={styles.ticketLink}>{event.link?.startsWith("http") ? "Bilety" : "Szczegóły"} <span aria-hidden="true">↗</span></Link>
+                        </article>)}</div>
                     </div>
-
-                    <button
-                        type="button"
-                        onClick={nextSlide}
-                        className={styles.controlButton}
-                        aria-label="Następny slajd"
-                    >
-                        <FaChevronRight />
-                    </button>
-                </div>
+                }
             </div>
         </section>
     );

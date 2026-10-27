@@ -9,7 +9,6 @@ import {
     FaEnvelope,
     FaPhone,
     FaMapMarkerAlt,
-    FaHeart,
     FaTiktok
 } from "react-icons/fa";
 
@@ -122,7 +121,6 @@ export default function Footer() {
                     </p>
                 </div>
             </div>
-            <div className={styles.decoration}></div>
         </footer>
     );
 }

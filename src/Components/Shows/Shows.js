@@ -9,14 +9,13 @@ import {
     FaCalendarAlt,
     FaMusic,
     FaMicrophone,
-    FaStar,
     FaArrowRight,
     FaChevronDown,
     FaPlus
 } from "react-icons/fa";
 
 export default function Shows() {
-    const [filter, setFilter] = useState("upcoming");
+    const [filter, setFilter] = useState("all");
     const [visibleCount, setVisibleCount] = useState(6);
 
     const today = new Date();
@@ -32,8 +31,13 @@ export default function Shows() {
         }
         return show.category === filter;
     }).sort((a, b) => {
-        if (filter === "upcoming") return parseEventDate(a.date) - parseEventDate(b.date);
-        return parseEventDate(b.date) - parseEventDate(a.date);
+        const aDate = parseEventDate(a.date);
+        const bDate = parseEventDate(b.date);
+        const aUpcoming = aDate >= today;
+        const bUpcoming = bDate >= today;
+
+        if (aUpcoming !== bUpcoming) return aUpcoming ? -1 : 1;
+        return aUpcoming ? aDate - bDate : bDate - aDate;
     });
 
     const visibleShows = filteredShows.slice(0, visibleCount);
@@ -44,26 +48,26 @@ export default function Shows() {
     };
 
     const filters = [
-        { id: "upcoming", label: "Nadchodzące", icon: <FaCalendarAlt /> },
         { id: "all", label: "Wszystkie", icon: <FaTheaterMasks /> },
+        { id: "upcoming", label: "Nadchodzące", icon: <FaCalendarAlt /> },
         { id: "musical", label: "Musicale", icon: <FaMusic /> },
         { id: "concert", label: "Koncerty", icon: <FaMicrophone /> },
-        { id: "workshop", label: "Warsztaty", icon: <FaStar /> },
+        { id: "spectacle", label: "Spektakle", icon: <FaTheaterMasks /> },
+        { id: "operetta", label: "Operetki", icon: <FaTheaterMasks /> },
     ];
 
     return (
-        <section className={styles.shows}>
+        <section id="repertuar" className={styles.shows}>
             <div className={styles.container}>
                 <div className={styles.header}>
                     <div className={styles.headerContent}>
-                        <span className={styles.badge}>Nasze Spektakle</span>
+                        <span className={styles.badge}>Na scenie</span>
                         <h2 className={styles.title}>
-                            Nadchodzące
-                            <span className={styles.titleAccent}> Wydarzenia</span>
+                            Nasz
+                            <span className={styles.titleAccent}> repertuar</span>
                         </h2>
                         <p className={styles.subtitle}>
-                            Odkryj piękno kultury. Sprawdź nasz repertuar i dołącz do
-                            naszych niezapomnianych wydarzeń.
+                            Najbliższe występy oraz wydarzenia archiwalne.
                         </p>
                     </div>
                     <Link href="/kalendarz" className={styles.viewAllButton}>

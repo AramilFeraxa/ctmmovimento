@@ -2,8 +2,10 @@ import styles from './EventList.module.css'
 import ShowCard from '../Shows/ShowCard'
 import { FaCalendarTimes, FaClock, FaHistory } from 'react-icons/fa'
 import { parseEventDate } from '@/utils/formatDate'
+import { useState } from 'react'
 
 const EventList = ({ events, filter }) => {
+    const [visiblePastCount, setVisiblePastCount] = useState(6)
     const today = new Date()
     today.setHours(0, 0, 0, 0)
 
@@ -65,15 +67,13 @@ const EventList = ({ events, filter }) => {
                         <span className={`${styles.badge} ${styles.pastBadge}`}>{pastEvents.length}</span>
                     </div>
                     <div className={`${styles.list} ${styles.pastList}`}>
-                        {pastEvents.map((event, index) => (
-                            <div key={event.id ?? index} className={`${styles.cardWrapper} ${styles.pastCard}`}>
+                        {pastEvents.slice(0, visiblePastCount).map((event, index) => (
+                            <div key={event.id ?? index} className={styles.cardWrapper}>
                                 <ShowCard show={event} index={index} />
-                                <div className={styles.pastOverlay}>
-                                    <span className={styles.pastLabel}>Archiwum</span>
-                                </div>
                             </div>
                         ))}
                     </div>
+                    {pastEvents.length > visiblePastCount && <button type="button" className={styles.loadMore} onClick={() => setVisiblePastCount((count) => count + 6)}>Pokaż więcej wydarzeń</button>}
                 </section>
             )}
         </div>

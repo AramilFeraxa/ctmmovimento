@@ -72,5 +72,15 @@ export const galleries = [
         type: 'galeria',
         cover: '/images/gallery/majowy-bzik-milosny-2026/IMG_2196.png',
         folder: 'images/gallery/majowy-bzik-milosny-2026',
+    },
+    {
+        slug: 'upior-opery-2026',
+        title: 'Upiór Opery',
+        date: '25 października 2026',
+        type: 'galeria',
+        cover: '/images/gallery/upior-opery-2026/IMG_6288.png',
+        folder: 'images/gallery/upior-opery-2026',
     }
 ]
+
+//komenda: node scripts/prepare-gallery.mjs upior-opery-2026

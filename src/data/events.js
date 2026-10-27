@@ -79,7 +79,7 @@ export const events = [
         location: 'MDK Czechowice-Dziedzice',
         description: 'Operetka opowiadająca historię Lizy zakochanej w chińskim księciu. Klasyka gatunku!',
         image: krainaUśmiechu.src,
-        category: 'musical',
+        category: 'operetta',
         link: '/kalendarz',
     },
     {
@@ -90,7 +90,7 @@ export const events = [
         location: 'MDK Czechowice-Dziedzice',
         description: 'Spektakl na podstawie tekstów Aleksandra Fredry. Komedia pełna dowcipu i intryg.',
         image: panHrabia.src,
-        category: 'musical',
+        category: 'spectacle',
         link: '/kalendarz',
     },
     {
@@ -101,7 +101,7 @@ export const events = [
         location: 'MDK Czechowice-Dziedzice',
         description: 'Spektakl grupy aktorskiej w dobie Covid-19. Refleksja nad czasem izolacji i nadziei.',
         image: oczekiwanie.src,
-        category: 'musical',
+        category: 'spectacle',
         link: '/kalendarz',
     },
     {
@@ -156,7 +156,7 @@ export const events = [
         location: 'MDK Czechowice-Dziedzice',
         description: 'Operetka o miłości i intrygach wśród arystokracji. Klasyka wiedeńskiej operetki!',
         image: ksiezniczka_czardasza.src,
-        category: 'musical',
+        category: 'operetta',
         link: '/kalendarz',
     },
     {
@@ -167,7 +167,7 @@ export const events = [
         location: 'MDK Czechowice-Dziedzice',
         description: 'Operetka o miłości i intrygach wśród arystokracji. Klasyka wiedeńskiej operetki!',
         image: ksiezniczka_czardasza.src,
-        category: 'musical',
+        category: 'operetta',
         link: '/kalendarz',
     },
     {
@@ -178,7 +178,7 @@ export const events = [
         location: 'MDK Czechowice-Dziedzice',
         description: 'Operetka o miłości i intrygach wśród arystokracji. Wiosenna premiera spektaklu!',
         image: ksiezniczka_czardasza2.src,
-        category: 'musical',
+        category: 'operetta',
         link: '/kalendarz',
     },
     {
@@ -244,7 +244,7 @@ export const events = [
         location: 'MDK Czechowice-Dziedzice',
         description: 'Niezwykła historia babci, wnuczka i dziwnych, metafizycznych wydarzeń. Spektakl pełen magii!',
         image: babcia_i_wnuczek.src,
-        category: 'musical',
+        category: 'spectacle',
         link: '/kalendarz',
     },
     {
@@ -255,7 +255,7 @@ export const events = [
         location: 'MDK Czechowice-Dziedzice',
         description: 'Spektakl oparty o piosenki Witolda Lutosławskiego. Muzyczna podróż do krainy wyobraźni.',
         image: slowiki.src,
-        category: 'musical',
+        category: 'spectacle',
         link: '/kalendarz',
     },
     {
@@ -266,7 +266,7 @@ export const events = [
         location: 'MDK Czechowice-Dziedzice - Piwnica Muz',
         description: 'Muzyczna komedia quasi-antyczna. Wciągająca historia o miłości i przygodzie.',
         image: moja_zona_penelopa_1.src,
-        category: 'musical',
+        category: 'spectacle',
         link: '/kalendarz',
     },
     {
@@ -277,7 +277,7 @@ export const events = [
         location: 'MDK Czechowice-Dziedzice - Piwnica Muz',
         description: 'Muzyczna komedia quasi-antyczna. Wciągająca historia o miłości i przygodzie.',
         image: moja_zona_penelopa_2.src,
-        category: 'musical',
+        category: 'spectacle',
         link: '/kalendarz',
     },
     {
@@ -299,7 +299,7 @@ export const events = [
         location: 'MDK Czechowice-Dziedzice',
         description: 'Widowisko literacko-muzyczne. Przenieś się w świat pełen emocji!',
         image: zPieklaRodem.src,
-        category: 'musical',
+        category: 'spectacle',
         link: '/kalendarz',
     },
     {
@@ -359,22 +359,22 @@ export const events = [
     },
     {
         id: 33,
-        title: 'Upiór w operze - koncert performatywny',
+        title: 'Upiór Opery - koncert performatywny',
         date: '2026-10-24',
         time: '15:00',
         location: 'MDK Czechowice-Dziedzice',
-        description: 'Spektakl w formie koncertu performatywnego, oparty na motywach musicalu "Upiór w operze".',
+        description: 'Spektakl w formie koncertu performatywnego, oparty na motywach twórczości Gastona Leroux.',
         image: upior.src,
         category: 'concert',
         link: 'https://biletyna.pl/event/view/id/706179',
     },
     {
         id: 34,
-        title: 'Upiór w operze - koncert performatywny',
+        title: 'Upiór Opery - koncert performatywny',
         date: '2026-10-25',
         time: '15:00',
         location: 'MDK Czechowice-Dziedzice',
-        description: 'Spektakl w formie koncertu performatywnego, oparty na motywach musicalu "Upiór w operze".',
+        description: 'Spektakl w formie koncertu performatywnego, oparty na motywach twórczości Gastona Leroux.',
         image: upior.src,
         category: 'concert',
         link: 'https://biletyna.pl/event/view/id/706181',

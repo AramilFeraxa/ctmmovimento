@@ -55,7 +55,7 @@ export default function Navbar() {
                 <div className={styles.container}>
                     <Link href="/" className={styles.logo}>
                         <span className={styles.logoImage}>
-                            <Image src={logo} alt="CTM Movimento Logo" width={150} height={60} />
+                            <Image src={logo} alt="CTM Movimento Logo" />
                         </span>
                     </Link>
 
@@ -129,7 +129,7 @@ export default function Navbar() {
             <div className={`${styles.mobileMenu} ${isOpen ? styles.mobileMenuOpen : ""}`}>
                 <div className={styles.mobileMenuHeader}>
                     <Link href="/" className={styles.mobileLogo}>
-                        <Image src={logo} alt="CTM Movimento Logo" width={120} height={48} />
+                        <Image src={logo} alt="CTM Movimento Logo" />
                     </Link>
                     <button
                         className={styles.closeButton}

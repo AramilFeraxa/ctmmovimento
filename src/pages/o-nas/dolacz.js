@@ -1,7 +1,5 @@
-import { Container } from 'react-bootstrap'
 import JoinUsPage from '../../Components/AboutPage/JoinUs'
 import Layout from '../../Components/Layout/Layout'
-import PageHeader from '../../Components/PageHeader/PageHeader'
 
 export default function JoinUs() {
     const Seo = {
@@ -11,9 +9,6 @@ export default function JoinUs() {
     }
     return (
         <Layout seo={Seo}>
-            <PageHeader
-                title="Dołącz do nas!"
-            />
             <JoinUsPage />
         </Layout>
     )
