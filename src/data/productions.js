@@ -171,7 +171,7 @@ export const productions = [
     sources: ['https://www.um.czechowice-dziedzice.pl/www_3.0/aktualnosc-37-1275-my_fair_lady_mdk_zaprasza_na_premiere.html', 'https://www.czecho.pl/rozrywka/17929-premiera-my-fair-lady-w-mdk-u-czechowice-dziedzice'],
   },
   {
-    slug: 'pasja-janowa', title: 'Pasja Janowa', year: 2012, kind: 'Widowisko muzyczne',
+    slug: 'pasja-janowa', title: 'Pasja Janowa', year: 2012, kind: 'Widowisko muzyczne', detail: false,
     dates: '1 kwietnia 2012 w Kuźni Raciborskiej',
     description: 'Wykonanie Pasji Janowej Georga Friedricha Haendla z udziałem zespołu Ensemble de la Cour.',
     sources: ['https://www.nowiny.pl/wiadomosci/82297-zapowiedzi-weekendowe-30-marca-1-kwietnia.html', 'https://mdk.czechowice-dziedzice.pl/grupy_artystyczne/'],
