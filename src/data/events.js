@@ -13,6 +13,8 @@ import ksiezniczka_czardasza2 from '../assets/images/plakaty/ksiezniczka_czardas
 import rodzina_addamsow from '../assets/images/plakaty/rodzina_addamsow.jpg'
 import rodzina_addamsow2 from '../assets/images/plakaty/rodzina_addamsow2.jpg'
 import skrzypek_na_dachu from '../assets/images/plakaty/skrzypek_na_dachu.jpg'
+import myFairLady from '../assets/images/plakaty/my_fair_lady.jpg'
+import westSideStory from '../assets/images/plakaty/west_side_story.jpg'
 import babcia_i_wnuczek from '../assets/images/plakaty/babcia_i_wnuczek.jpg'
 import slowiki from '../assets/images/plakaty/slowiki.jpg'
 import moja_zona_penelopa_1 from '../assets/images/plakaty/moja-zona-penelopa-1.jpg'
@@ -25,8 +27,66 @@ import koncertSwiateczny from '../assets/images/plakaty/koncert-swiateczny-26.jp
 import obywatelka from '../assets/images/plakaty/lata80.jpg'
 import bzik2026 from '../assets/images/plakaty/bzik2026.jpg'
 import upior from '../assets/images/plakaty/upior_w_operze.jpg'
+import plakatAndrzejki26 from '../assets/images/plakaty/koncert-andrzejkowy.jpg'
+import koncert100lecie25maja from '../assets/images/plakaty/100lecie_25maja.jpg'
+import magiaOperetki from '../assets/images/plakaty/magia_operetki.jpg'
 
 export const events = [
+    {
+        id: 36,
+        title: 'Skrzypek na dachu',
+        date: '2019-06-09',
+        time: '17:00',
+        location: 'MDK Czechowice-Dziedzice',
+        description: 'Musical Teatru Muzycznego Movimento z udziałem Chóru Bobolanie.',
+        image: skrzypek_na_dachu.src,
+        category: 'musical',
+        link: '/spektakle/skrzypek-na-dachu',
+    },
+    {
+        id: 37,
+        title: 'West Side Story',
+        date: '2017-07-29',
+        time: '15:45',
+        location: 'MDK Czechowice-Dziedzice',
+        description: 'Jubileuszowe wznowienie musicalu z udziałem artystów obsady premierowej.',
+        image: westSideStory.src,
+        category: 'musical',
+        link: '/spektakle/west-side-story',
+    },
+    {
+        id: 38,
+        title: 'West Side Story',
+        date: '2017-07-30',
+        time: '15:45',
+        location: 'MDK Czechowice-Dziedzice',
+        description: 'Jubileuszowe wznowienie musicalu z udziałem artystów obsady premierowej.',
+        image: westSideStory.src,
+        category: 'musical',
+        link: '/spektakle/west-side-story',
+    },
+    {
+        id: 39,
+        title: 'My Fair Lady',
+        date: '2015-07-15',
+        time: '17:00',
+        location: 'MDK Czechowice-Dziedzice',
+        description: 'Premiera musicalu Fredericka Loewe w wykonaniu Movimento.',
+        image: myFairLady.src,
+        category: 'musical',
+        link: '/spektakle/my-fair-lady',
+    },
+    {
+        id: 40,
+        title: 'My Fair Lady',
+        date: '2015-07-16',
+        time: '16:00',
+        location: 'MDK Czechowice-Dziedzice',
+        description: 'Drugi pokaz musicalu Fredericka Loewe w wykonaniu Movimento.',
+        image: myFairLady.src,
+        category: 'musical',
+        link: '/spektakle/my-fair-lady',
+    },
     {
         id: 1,
         title: 'Zakonnica w przebraniu',
@@ -41,11 +101,11 @@ export const events = [
     {
         id: 2,
         title: 'Koncert muzyki filmowej',
-        date: '2025-03-16',
-        time: '19:30',
+        date: '2025-05-25',
+        time: '15:00',
         location: 'MDK Czechowice-Dziedzice',
         description: 'Niezapomniane melodie z ulubionych filmów w wykonaniu zespołu CTM Movimento.',
-        image: plakatKoncert.src,
+        image: koncert100lecie25maja.src,
         category: 'concert',
         link: '/kalendarz',
     },
@@ -64,7 +124,7 @@ export const events = [
         id: 6,
         title: 'Dzieciaki czują rocka',
         date: '2025-04-27',
-        time: '17:00',
+        time: '15:00',
         location: 'MDK Czechowice-Dziedzice',
         description: 'Koncert hitów polskiego rocka w wykonaniu grupy dziecięcej. Energia i pasja młodych artystów!',
         image: dzieciakiCzujaRocka.src,
@@ -108,7 +168,7 @@ export const events = [
         id: 10,
         title: 'Gala Jubileuszu 100-lecia MDK',
         date: '2025-03-02',
-        time: '18:00',
+        time: '15:30',
         location: 'MDK Czechowice-Dziedzice',
         description: 'Gala z okazji 100-lecia Miejskiego Domu Kultury w Czechowicach-Dziedzicach. Wyjątkowy wieczór!',
         image: gala100.src,
@@ -119,7 +179,7 @@ export const events = [
         id: 11,
         title: 'Raduj się świecie: pożegnanie z kolędą',
         date: '2025-01-26',
-        time: '17:00',
+        time: '15:00',
         location: 'MDK Czechowice-Dziedzice',
         description: 'Koncert kolęd i pastorałek. Tradycyjne melodie w nowoczesnej aranżacji.',
         image: koledy25.src,
@@ -365,7 +425,7 @@ export const events = [
         location: 'MDK Czechowice-Dziedzice',
         description: 'Spektakl w formie koncertu performatywnego, oparty na motywach twórczości Gastona Leroux.',
         image: upior.src,
-        category: 'concert',
+        category: 'musical',
         link: 'https://biletyna.pl/event/view/id/706179',
     },
     {
@@ -376,7 +436,29 @@ export const events = [
         location: 'MDK Czechowice-Dziedzice',
         description: 'Spektakl w formie koncertu performatywnego, oparty na motywach twórczości Gastona Leroux.',
         image: upior.src,
-        category: 'concert',
+        category: 'musical',
         link: 'https://biletyna.pl/event/view/id/706181',
     },
+    {
+        id: 35,
+        title: 'Koncert Andrzejkowy „Niech Żyje Bal!”',
+        date: '2026-11-29',
+        time: '15:30',
+        location: 'MDK Czechowice-Dziedzice',
+        description: 'Koncert Andrzejkowy w wykonaniu CTM Movimento. Wieczór pełen muzyki i zabawy!',
+        image: plakatAndrzejki26.src,
+        category: 'concert',
+        link: 'https://biletyna.pl/event/view/id/716607',
+    },
+    {
+        id: 36,
+        title: 'Magia Operetki - gala noworoczna',
+        date: '2027-01-23',
+        time: '16:00',
+        location: 'MDK Czechowice-Dziedzice',
+        description: 'Gala z okazji Nowego Roku, w której CTM Movimento zaprasza do świata opery, musicali i operetki. Usłyszą państwo utwory m.in. E. Kalmana, F. Lehara, J. Straussa i P. Abrahama.',
+        image: magiaOperetki.src,
+        category: 'concert',
+        link: 'https://biletyna.pl/event/view/id/727697',
+    }
 ];

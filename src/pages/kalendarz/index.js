@@ -6,15 +6,15 @@ export default function Kalendarz() {
     const Seo = {
         title: 'Kalendarz | Czechowicki Teatr Muzyczny Movimento',
         description:
-            'Sprawdź nadchodzące i archiwalne wydarzenia CTM Movimento',
+            'Sprawdź wszystkie wydarzenia CTM Movimento',
     }
     return (
         <Layout seo={Seo}>
             <PageHeader
                 title="Kalendarz"
-                subtitle="Sprawdź nadchodzące i archiwalne wydarzenia CTM Movimento"
+                subtitle="Wszystkie wydarzenia CTM Movimento"
             />
-            <CalendarPage />
+            <CalendarPage filter="all" />
         </Layout>
     )
 }

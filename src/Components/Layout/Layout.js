@@ -28,7 +28,7 @@ const Layout = ({ children, seo }) => {
                 <meta property="og:type" content="website" />
                 <meta property="og:title" content="Czechowicki Teatr Muzyczny Movimento - Muzyka | Sztuka | Pasja" />
                 <meta property="og:description" content="Oficjalna strona Czechowickiego Teatru Muzycznego Movimento" />
-                <meta property="og:image" content="https://ctmmovimento.pl/opengraph.jpeg" />
+                <meta property="og:image" content="https://ctmmovimento.pl/opengraph.jpg" />
             </Head>
             <main className="main-layout">
                 <Navbar />

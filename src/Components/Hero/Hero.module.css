@@ -28,9 +28,14 @@
 .date span { margin-top:5px; color:#c7a66c; font-size:11px; font-weight:700; text-transform:uppercase; }
 .eventInfo h2 { margin:0 0 5px; font-family:var(--font-display); font-size:clamp(19px,1.65vw,25px); font-weight:400; line-height:1.18; }
 .eventInfo p { margin:0; color:#c6bdb6; font-size:12px; line-height:1.5; }
+.eventActions { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px 14px; }
 .ticketLink { display:inline-flex; gap:6px; padding:8px 0; border-bottom:1px solid #c7a66c; color:#f0d4a0; font-size:12px; font-weight:700; white-space:nowrap; }
 .ticketLink:hover { color:#fff; }
+.buyLink { display:inline-flex; padding:9px 12px; background:#981d39; color:#fff; font-size:12px; font-weight:700; text-decoration:none; white-space:nowrap; }
+.buyLink:hover { background:#b12442; color:#fff; }
 .empty { padding:25px 0; border-top:1px solid #49413d; color:#ddd1c7; }
+.empty h2 { margin:0 0 8px; font-family:var(--font-display); font-size:clamp(24px,2vw,31px); font-weight:400; color:#fff; }
+.empty p { margin:0; font-size:14px; line-height:1.6; }
 @media(max-width:1000px) { .container { grid-template-columns:1fr; align-items:start; gap:50px; padding:70px 30px 60px; } .agenda { width:min(670px,100%); } .hero { min-height:0; } .intro h1 { font-size:clamp(62px,10vw,100px); } }
-@media(max-width:600px) { .photo { inset:70px 0 0; } .photo::after { background:linear-gradient(180deg,rgba(8,7,7,.5),rgba(8,7,7,.63) 48%,rgba(8,7,7,.92)); } .container { gap:48px; padding:70px 18px 45px; } .intro h1 { font-size:clamp(52px,13vw,76px); overflow-wrap:anywhere; } .intro p { font-size:18px; } .agenda { padding:24px 18px 10px; } .agendaHeading { align-items:flex-start; flex-direction:column; } .event { grid-template-columns:42px minmax(0,1fr); gap:12px; } .date strong { font-size:29px; } .eventInfo h2 { font-size:20px; } .ticketLink { grid-column:2; justify-self:start; } }
+@media(max-width:600px) { .photo { inset:70px 0 0; } .photo::after { background:linear-gradient(180deg,rgba(8,7,7,.5),rgba(8,7,7,.63) 48%,rgba(8,7,7,.92)); } .container { gap:48px; padding:70px 18px 45px; } .intro h1 { font-size:clamp(52px,13vw,76px); overflow-wrap:anywhere; } .intro p { font-size:18px; } .agenda { padding:24px 18px 10px; } .agendaHeading { align-items:flex-start; flex-direction:column; } .event { grid-template-columns:42px minmax(0,1fr); gap:12px; } .date strong { font-size:29px; } .eventInfo h2 { font-size:20px; } .eventActions { grid-column:2; justify-content:flex-start; } }
 @media(prefers-reduced-motion:reduce) { .photo::before,.intro,.agenda { animation:none; } .photo::before { display:none; } }

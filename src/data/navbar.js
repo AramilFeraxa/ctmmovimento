@@ -30,30 +30,30 @@ export const navbarData = [
         path: "/kalendarz",
         submenu: [
             {
-                name: "Wszystkie wydarzenia",
+                name: "Wszystkie",
                 path: "/kalendarz",
-                description: "Zobacz pełny kalendarz wydarzeń",
+                description: "Pełny kalendarz wydarzeń",
             },
             {
                 name: "Aktualne",
                 path: "/kalendarz/aktualne",
-                description: "Nadchodzące wydarzenia i zajęcia",
+                description: "Nadchodzące wydarzenia",
             },
             {
                 name: "Archiwalne",
                 path: "/kalendarz/archiwalne",
-                description: "Historia naszych wydarzeń",
+                description: "Wcześniejsze wydarzenia",
             },
         ],
     },
     {
-        name: "Galeria",
-        path: "/galeria",
+        name: "Spektakle",
+        path: "/spektakle",
         submenu: null,
     },
     {
-        name: "Spektakle",
-        path: "/spektakle",
+        name: "Galeria",
+        path: "/galeria",
         submenu: null,
     },
 ];

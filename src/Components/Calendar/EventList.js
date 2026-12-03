@@ -1,83 +1,41 @@
 import styles from './EventList.module.css'
 import ShowCard from '../Shows/ShowCard'
-import { FaCalendarTimes, FaClock, FaHistory } from 'react-icons/fa'
+import { FaCalendarTimes, FaClock } from 'react-icons/fa'
 import { parseEventDate } from '@/utils/formatDate'
-import { useState } from 'react'
 
-const EventList = ({ events, filter }) => {
-    const [visiblePastCount, setVisiblePastCount] = useState(6)
+export default function EventList({ events, filter = 'future' }) {
     const today = new Date()
     today.setHours(0, 0, 0, 0)
+    const sortedEvents = [...events].sort((a, b) => {
+        const aDate = parseEventDate(a.date)
+        const bDate = parseEventDate(b.date)
+        if (filter === 'past') return bDate - aDate
+        if (filter === 'future') return aDate - bDate
+        const aUpcoming = aDate >= today
+        const bUpcoming = bDate >= today
+        if (aUpcoming !== bUpcoming) return aUpcoming ? -1 : 1
+        return aUpcoming ? aDate - bDate : bDate - aDate
+    })
 
-    const upcomingEvents = events
-        .filter(event => parseEventDate(event.date) >= today)
-        .sort((a, b) => parseEventDate(a.date) - parseEventDate(b.date))
-    const pastEvents = events
-        .filter(event => parseEventDate(event.date) < today)
-        .sort((a, b) => parseEventDate(b.date) - parseEventDate(a.date))
+    if (sortedEvents.length === 0) return <div className={styles.noEvents}>
+        <FaCalendarTimes className={styles.noEventsIcon} />
+        <h3 className={styles.noEventsTitle}>Brak zaplanowanych wydarzeń</h3>
+        <p className={styles.noEventsText}>Nowe terminy pojawią się wkrótce.</p>
+    </div>
 
-    if (events.length === 0) {
-        return (
-            <div className={styles.noEvents}>
-                <FaCalendarTimes className={styles.noEventsIcon} />
-                <h3 className={styles.noEventsTitle}>Brak wydarzeń</h3>
-                <p className={styles.noEventsText}>
-                    {filter === 'future'
-                        ? 'Obecnie nie mamy zaplanowanych wydarzeń. Wkrótce pojawią się nowe!'
-                        : 'Nie znaleziono wydarzeń w wybranej kategorii.'}
-                </p>
+    return <section className={styles.section}>
+        <div className={styles.sectionHeader}>
+            <div className={styles.sectionIcon}><FaClock /></div>
+            <div className={styles.sectionTitleWrapper}>
+                <h3 className={styles.sectionTitle}>{filter === 'past' ? 'Wydarzenia archiwalne' : filter === 'future' ? 'Nadchodzące wydarzenia' : 'Wszystkie wydarzenia'}</h3>
+                <p className={styles.sectionSubtitle}>{filter === 'past' ? 'Koncerty i spektakle z poprzednich lat' : filter === 'future' ? 'Najbliższe terminy CTM Movimento' : 'Nadchodzące i wcześniejsze występy CTM Movimento'}</p>
             </div>
-        )
-    }
-
-    return (
-        <div className={styles.container}>
-            {upcomingEvents.length > 0 && (
-                <section className={styles.section}>
-                    <div className={styles.sectionHeader}>
-                        <div className={styles.sectionIcon}>
-                            <FaClock />
-                        </div>
-                        <div className={styles.sectionTitleWrapper}>
-                            <h3 className={styles.sectionTitle}>Nadchodzące wydarzenia</h3>
-                            <p className={styles.sectionSubtitle}>Już wkrótce na naszej scenie</p>
-                        </div>
-                        <span className={styles.badge}>{upcomingEvents.length}</span>
-                    </div>
-                    <div className={styles.list}>
-                        {upcomingEvents.map((event, index) => (
-                            <div key={event.id ?? index} className={styles.cardWrapper}>
-                                <ShowCard show={event} index={index} />
-                            </div>
-                        ))}
-                    </div>
-                </section>
-            )}
-
-            {pastEvents.length > 0 && (
-                <section className={`${styles.section} ${styles.pastSection}`}>
-                    <div className={styles.sectionHeader}>
-                        <div className={`${styles.sectionIcon} ${styles.pastIcon}`}>
-                            <FaHistory />
-                        </div>
-                        <div className={styles.sectionTitleWrapper}>
-                            <h3 className={styles.sectionTitle}>Archiwum wydarzeń</h3>
-                            <p className={styles.sectionSubtitle}>Nasze dotychczasowe występy</p>
-                        </div>
-                        <span className={`${styles.badge} ${styles.pastBadge}`}>{pastEvents.length}</span>
-                    </div>
-                    <div className={`${styles.list} ${styles.pastList}`}>
-                        {pastEvents.slice(0, visiblePastCount).map((event, index) => (
-                            <div key={event.id ?? index} className={styles.cardWrapper}>
-                                <ShowCard show={event} index={index} />
-                            </div>
-                        ))}
-                    </div>
-                    {pastEvents.length > visiblePastCount && <button type="button" className={styles.loadMore} onClick={() => setVisiblePastCount((count) => count + 6)}>Pokaż więcej wydarzeń</button>}
-                </section>
-            )}
+            <span className={styles.badge}>{sortedEvents.length}</span>
         </div>
-    )
+        <div className={styles.list}>
+            {sortedEvents.map((event) => <div key={`${event.date}-${event.id}`} className={styles.cardWrapper}>
+                <ShowCard show={event} />
+            </div>)}
+        </div>
+    </section>
 }
-
-export default EventList
