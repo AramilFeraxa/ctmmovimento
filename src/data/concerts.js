@@ -3,6 +3,11 @@ import { productions } from './productions'
 import { slugifyTitle } from './eventMeta'
 
 const concertDetails = {
+  'koledowanie-na-ludowa-nute': {
+    description: 'Koncert polskich kolęd i pastorałek w tradycyjnej, ludowej aranżacji. Na scenie spotkają się zespoły i artyści, których połączy muzyka, świąteczna tradycja oraz zamiłowanie do wspólnego muzykowania. Publiczność będzie mogła usłyszeć znane i lubiane melodie bożonarodzeniowe w wykonaniu:',
+    cast: ['CTM Movimento', 'Chór im. Stanisława Moniuszki', 'Zespół Pieśni i Tańca Bestwina', 'Zespół Słońca Wstanie', 'Zespół Skrzypcowy Preludium'],
+    credits: ['Przygotowanie artystyczne: Barbara Bielaczyc, Ewelina Stanclik-Najwer, Natalia Firlej, Rafał Majzner, Kamil Krzanowski, Mariusz Misdzioł'],
+  },
   'koncert-andrzejkowy-niech-zyje-bal': {
     description: 'Popołudnie największych polskich przebojów w wykonaniu CTM Movimento z zespołem instrumentalnym na żywo.',
     cast: ['Teatr Muzyczny Movimento', 'Grupa taneczna Kontrast'],

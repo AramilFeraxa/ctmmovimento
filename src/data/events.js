@@ -30,6 +30,7 @@ import upior from '../assets/images/plakaty/upior_w_operze.jpg'
 import plakatAndrzejki26 from '../assets/images/plakaty/koncert-andrzejkowy.jpg'
 import koncert100lecie25maja from '../assets/images/plakaty/100lecie_25maja.jpg'
 import magiaOperetki from '../assets/images/plakaty/magia_operetki.jpg'
+import kolędowanieNaLudowaNute from '../assets/images/plakaty/Koledowanie_na_ludowa_nute_small.png'
 
 export const events = [
     {
@@ -460,5 +461,16 @@ export const events = [
         image: magiaOperetki.src,
         category: 'concert',
         link: 'https://biletyna.pl/event/view/id/727697',
+    },
+    {
+        id: 37,
+        title: 'Kolędowanie na ludową nutę',
+        date: '2027-01-17',
+        time: '15:00',
+        location: 'MDK Czechowice-Dziedzice',
+        description: 'Koncert polskich kolęd i pastorałek w tradycyjnej, ludowej aranżacji.',
+        image: kolędowanieNaLudowaNute.src,
+        category: 'concert',
+        link: 'https://biletyna.pl/event/view/id/729400',
     }
 ];
